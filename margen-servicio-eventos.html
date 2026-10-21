@@ -1,0 +1,652 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Margen Servicio Eventos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: columna de datos a la izquierda (facturación, costes, parámetros) y panel de resultado fijo a la derecha; en móvil el resultado queda en una barra inferior. */
+:root {
+  --bg: #F2F4F6;
+  --surface: #FFFFFF;
+  --field: #FBFCFD;
+  --ink: #16212B;
+  --muted: #5B6773;
+  --line: #D9DFE5;
+  --accent: #1F4E79;
+  --accent-soft: #E3ECF5;
+  --good: #1B7A4B;
+  --good-soft: #E1F3EA;
+  --bad: #B3261E;
+  --bad-soft: #FBE7E5;
+  --s1: #1F4E79;
+  --s2: #4F7CAC;
+  --s3: #8FB0D1;
+  --s4: #B6C0CA;
+  --font-display: 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F161D;
+    --surface: #17202A;
+    --field: #121B24;
+    --ink: #E7ECF1;
+    --muted: #9AA7B4;
+    --line: #2A3743;
+    --accent: #7FB2E5;
+    --accent-soft: #1D2B3A;
+    --good: #58C48C;
+    --good-soft: #143124;
+    --bad: #F2877F;
+    --bad-soft: #3A1B19;
+    --s1: #7FB2E5;
+    --s2: #5A8FC4;
+    --s3: #3F6B96;
+    --s4: #4A5866;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F161D;
+  --surface: #17202A;
+  --field: #121B24;
+  --ink: #E7ECF1;
+  --muted: #9AA7B4;
+  --line: #2A3743;
+  --accent: #7FB2E5;
+  --accent-soft: #1D2B3A;
+  --good: #58C48C;
+  --good-soft: #143124;
+  --bad: #F2877F;
+  --bad-soft: #3A1B19;
+  --s1: #7FB2E5;
+  --s2: #5A8FC4;
+  --s3: #3F6B96;
+  --s4: #4A5866;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--font-body);
+}
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+header { margin-bottom: 22px; }
+.kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  margin: 0 0 8px;
+  font: 700 32px/1.15 var(--font-display);
+  text-wrap: balance;
+}
+.lede { margin: 0; max-width: 62ch; color: var(--muted); }
+.lede strong { color: var(--ink); font-weight: 600; }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+}
+h2 { margin: 0 0 16px; font: 700 18px/1.2 var(--font-display); }
+h3 {
+  margin: 22px 0 12px;
+  font: 600 11.5px/1.2 var(--font-body);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h2 + h3 { margin-top: 0; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.toolbar .note { flex: 1 1 220px; margin: 0; font-size: 13px; color: var(--muted); }
+.btn {
+  font: 500 13.5px/1 var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Cada campo ocupa tres filas (rótulo, casilla, ayuda) y las comparte con sus vecinos,
+   así las casillas quedan a la misma altura aunque un rótulo ocupe dos líneas. */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  column-gap: 14px;
+  row-gap: 0;
+  margin-bottom: -14px;
+}
+.field {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  padding-bottom: 14px;
+}
+.field label { align-self: end; margin: 0 0 5px; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.hint { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+@supports not (grid-template-rows: subgrid) {
+  .fields { row-gap: 14px; margin-bottom: 0; }
+  .field { display: block; padding-bottom: 0; }
+  .field label { display: block; min-height: 2.6em; }
+}
+.inp {
+  display: flex;
+  align-items: center;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.inp:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.inp input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 6px 10px 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.inp input:focus-visible { outline: none; }
+.inp .unit { padding-right: 12px; color: var(--muted); }
+
+.sum, .kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.sum {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+.sum.total { font-size: 16px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.calc { margin: 0; display: grid; gap: 6px; }
+.calc .kv { font-size: 14px; }
+.calc .kv span:first-child { color: var(--muted); }
+.calc .kv.result-line span:first-child { color: var(--ink); font-weight: 500; }
+.calc .kv.result-line { padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 600; }
+
+details.params summary { cursor: pointer; font: 700 15px/1.3 var(--font-display); }
+details.params .fields { margin-top: 14px; }
+details.params p { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* Panel de resultado */
+.result { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); }
+.result h2 { margin-bottom: 10px; }
+.margin-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.margin-big {
+  font: 700 52px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+}
+.pill {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--line);
+  color: var(--muted);
+}
+[data-state="ok"] .margin-big { color: var(--good); }
+[data-state="bad"] .margin-big { color: var(--bad); }
+[data-state="empty"] .margin-big { color: var(--muted); }
+[data-state="ok"] .pill { background: var(--good-soft); color: var(--good); }
+[data-state="bad"] .pill { background: var(--bad-soft); color: var(--bad); }
+
+.gauge { position: relative; height: 10px; margin: 24px 0 30px; background: var(--line); border-radius: 5px; }
+.gauge .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 5px; background: var(--muted); transition: width .25s ease; }
+[data-state="ok"] .gauge .fill { background: var(--good); }
+[data-state="bad"] .gauge .fill { background: var(--bad); }
+.gauge .mark { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+.gauge .mark-label {
+  position: absolute;
+  top: 18px;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.rows { display: grid; gap: 8px; margin: 0 0 18px; font-size: 14px; }
+.rows .kv span:first-child { color: var(--muted); }
+.rows .kv.strong { padding-top: 8px; border-top: 1px solid var(--line); font-weight: 600; }
+.rows .kv.strong span:first-child { color: var(--ink); }
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+
+.advice { margin: 0 0 18px; padding: 12px 14px; border-radius: 6px; font-size: 13.5px; background: var(--accent-soft); }
+[data-state="ok"] .advice { background: var(--good-soft); }
+[data-state="bad"] .advice { background: var(--bad-soft); }
+.advice ul { margin: 6px 0 0; padding-left: 18px; }
+
+.split-title { margin: 0 0 8px; font: 600 11.5px/1.2 var(--font-body); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.stack { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--line); }
+.stack i { display: block; height: 100%; }
+.legend { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 5px; font-size: 13px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.legend .amt { margin-left: auto; color: var(--muted); }
+
+/* Barra inferior en móvil */
+.mbar { display: none; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .result { position: static; }
+  .wrap { padding-bottom: 110px; }
+  .mbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    padding-top: 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .mbar .m-label { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .mbar .m-val { font: 700 26px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+  [data-state="ok"].mbar .m-val { color: var(--good); }
+  [data-state="bad"].mbar .m-val { color: var(--bad); }
+  [data-state="ok"].mbar .pill { background: var(--good-soft); color: var(--good); }
+  [data-state="bad"].mbar .pill { background: var(--bad-soft); color: var(--bad); }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 27px; }
+  .margin-big { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gauge .fill { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="kicker">PREMIUM Delevent · Servicio a eventos</p>
+    <h1>Calculadora de margen</h1>
+    <p class="lede">Introduce lo que facturas al cliente y los costes de la operación. El margen se calcula sobre la facturación total y tiene que ser como mínimo del <strong id="minLabel">25&nbsp;%</strong>.</p>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <div class="toolbar">
+          <p class="note" id="exNote">Datos de ejemplo. Pulsa «Limpiar» para empezar una operación nueva.</p>
+          <button class="btn" type="button" id="btnExample">Cargar ejemplo</button>
+          <button class="btn" type="button" id="btnClear">Limpiar</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Facturación al cliente</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="tar">Mobiliario sin descuento</label>
+            <div class="inp"><input id="tar" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="unit">€</span></div>
+            <span class="hint">A tarifa. Sirve para calcular los costes fijos</span>
+          </div>
+          <div class="field">
+            <label for="mob">Presupuesto final - costes facturados</label>
+            <div class="inp"><input id="mob" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="unit">€</span></div>
+            <span class="hint">Lo que se factura al cliente</span>
+          </div>
+          <div class="field">
+            <label for="tp">Transporte + personal</label>
+            <div class="inp"><input id="tp" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="unit">€</span></div>
+            <span class="hint">Importe facturado por ambos conceptos</span>
+          </div>
+        </div>
+        <div class="calc" style="margin-top:16px">
+          <div class="kv"><span>Descuento aplicado al cliente en mobiliario</span><span class="num" id="outDisc">—</span></div>
+        </div>
+        <div class="sum total"><span>Facturación total</span><span class="num" id="outF">0,00 €</span></div>
+      </section>
+
+      <section class="card">
+        <h2>Costes</h2>
+        <h3>Costes variables</h3>
+        <div class="fields">
+          <div class="field">
+            <label for="tr">Transporte</label>
+            <div class="inp"><input id="tr" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="unit">€</span></div>
+          </div>
+          <div class="field">
+            <label for="pe">Personal</label>
+            <div class="inp"><input id="pe" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="unit">€</span></div>
+          </div>
+          <div class="field">
+            <label for="ot">Otros</label>
+            <div class="inp"><input id="ot" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="unit">€</span></div>
+          </div>
+        </div>
+        <div class="sum"><span>Total costes variables</span><span class="num" id="outVar">0,00 €</span></div>
+
+        <h3>Costes fijos</h3>
+        <div class="calc">
+          <div class="kv"><span>Mobiliario sin descuento</span><span class="num" id="cMob">0,00 €</span></div>
+          <div class="kv"><span id="lblDisc">Menos descuento medio del 34 %</span><span class="num" id="cDisc">0,00 €</span></div>
+          <div class="kv"><span>Base de cálculo</span><span class="num" id="cBase">0,00 €</span></div>
+          <div class="kv result-line"><span id="lblFix">Costes fijos (28 % de la base)</span><span class="num" id="outFix">0,00 €</span></div>
+        </div>
+
+        <div class="sum total"><span>Costes totales</span><span class="num" id="outC">0,00 €</span></div>
+      </section>
+
+      <details class="card params">
+        <summary>Parámetros de cálculo</summary>
+        <div class="fields">
+          <div class="field">
+            <label for="fixedPct">Coste fijo sobre mobiliario</label>
+            <div class="inp"><input id="fixedPct" inputmode="decimal" autocomplete="off" value="28"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="disc">Descuento medio de PREMIUM</label>
+            <div class="inp"><input id="disc" inputmode="decimal" autocomplete="off" value="34"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="minPct">Margen mínimo exigido</label>
+            <div class="inp"><input id="minPct" inputmode="decimal" autocomplete="off" value="25"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <p>Costes fijos = mobiliario sin descuento, menos el descuento medio de PREMIUM, por el porcentaje de coste fijo. Con los valores actuales equivalen al <span id="effPct">18,5 %</span> del mobiliario sin descuento. Cambia estos valores solo si las condiciones han cambiado.</p>
+      </details>
+    </div>
+
+    <aside class="col">
+      <section class="card result" id="result" data-state="empty" aria-live="polite">
+        <h2>Resultado</h2>
+        <div class="margin-line">
+          <span class="margin-big" id="rMargin">—</span>
+          <span class="pill" id="rPill">Sin datos</span>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <div class="fill" id="gFill"></div>
+          <div class="mark" id="gMark"></div>
+          <div class="mark-label" id="gLabel">mín. 25 %</div>
+        </div>
+
+        <div class="rows">
+          <div class="kv"><span>Facturación total</span><span class="num" id="rF">0,00 €</span></div>
+          <div class="kv"><span>Costes totales</span><span class="num" id="rC">0,00 €</span></div>
+          <div class="kv strong"><span>Beneficio</span><span class="num" id="rP">0,00 €</span></div>
+          <div class="kv"><span id="rMinLbl">Beneficio mínimo (25 %)</span><span class="num" id="rMin">0,00 €</span></div>
+          <div class="kv"><span>Diferencia con el mínimo</span><span class="num" id="rDiff">0,00 €</span></div>
+        </div>
+
+        <p class="advice" id="advice">Introduce la facturación para ver el margen de la operación.</p>
+
+        <p class="split-title">Reparto de la facturación</p>
+        <div class="stack" id="stack"></div>
+        <ul class="legend" id="legend"></ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div class="mbar" id="mbar" data-state="empty">
+  <div>
+    <div class="m-label">Margen</div>
+    <div class="m-val" id="mMargin">—</div>
+  </div>
+  <span class="pill" id="mPill">Sin datos</span>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NBSP = ' ';
+
+  function mkFmt(opts) {
+    try { return new Intl.NumberFormat('es-ES', opts); }
+    catch (e) { return new Intl.NumberFormat('es-ES'); }
+  }
+  var eurFmt = mkFmt({ style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
+  var numFmt = mkFmt({ minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
+  var pct1 = mkFmt({ minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var pct0 = mkFmt({ minimumFractionDigits: 0, maximumFractionDigits: 1 });
+
+  function eur(n) { return eurFmt.format(Math.abs(n) < 0.005 ? 0 : n); }
+  function signedEur(n) {
+    if (Math.abs(n) < 0.005) return eur(0);
+    return (n > 0 ? '+' : '−') + eurFmt.format(Math.abs(n));
+  }
+  function pc(x) { return pct0.format(x * 100) + NBSP + '%'; }
+
+  function parse(v) {
+    v = String(v == null ? '' : v).trim().replace(/[\s€%]/g, '');
+    if (!v) return 0;
+    if (v.indexOf(',') > -1) v = v.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
+    var n = parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+  function val(id) { return Math.max(0, parse($(id).value)); }
+  function par(id, def) {
+    var raw = $(id).value.trim();
+    return raw === '' ? def : parse(raw);
+  }
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+
+  var moneyIds = ['tar', 'mob', 'tp', 'tr', 'pe', 'ot'];
+  var EXAMPLE = { tar: 5000, mob: 4000, tp: 2000, tr: 1400, pe: 1500, ot: 300 };
+
+  function setVals(obj) {
+    moneyIds.forEach(function (id) {
+      $(id).value = obj[id] != null ? numFmt.format(obj[id]) : '';
+    });
+    update();
+  }
+
+  var COLORS = {
+    tr: 'var(--s1)', pe: 'var(--s2)', ot: 'var(--s3)', fijos: 'var(--s4)', ben: 'var(--good)'
+  };
+
+  function update() {
+    var tar = val('tar'), mob = val('mob'), tp = val('tp'), tr = val('tr'), pe = val('pe'), ot = val('ot');
+    var f = clamp(par('fixedPct', 28), 0, 100) / 100;
+    var d = clamp(par('disc', 34), 0, 100) / 100;
+    var m = clamp(par('minPct', 25), 0, 99) / 100;
+
+    var F = mob + tp;
+    var discAmt = tar * d;
+    var base = tar - discAmt;
+    var fijos = base * f;
+    var vari = tr + pe + ot;
+    var C = vari + fijos;
+    var profit = F - C;
+    var margin = F > 0 ? profit / F : null;
+
+    var state = 'empty';
+    if (F > 0) state = margin >= m - 1e-9 ? 'ok' : 'bad';
+
+    // Etiquetas dinámicas
+    $('minLabel').textContent = pc(m);
+    $('lblDisc').textContent = 'Menos descuento medio del ' + pc(d);
+    $('effPct').textContent = pct1.format(f * (1 - d) * 100) + NBSP + '%';
+    $('lblFix').textContent = 'Costes fijos (' + pc(f) + ' de la base)';
+    $('rMinLbl').textContent = 'Beneficio mínimo (' + pc(m) + ')';
+
+    // Columna de datos
+    $('outF').textContent = eur(F);
+    $('outVar').textContent = eur(vari);
+    $('cMob').textContent = eur(tar);
+    var applied = tar > 0 ? (1 - mob / tar) : null;
+    $('outDisc').textContent = applied === null ? '—' : pct1.format(applied * 100) + NBSP + '%';
+    $('cDisc').textContent = discAmt > 0 ? '−' + eur(discAmt) : eur(0);
+    $('cBase').textContent = eur(base);
+    $('outFix').textContent = eur(fijos);
+    $('outC').textContent = eur(C);
+
+    // Resultado
+    var marginTxt = '—';
+    if (margin !== null) {
+      var shown = Math.floor(margin * 1000 + 1e-6) / 10;
+      marginTxt = pct1.format(shown) + NBSP + '%';
+    }
+    var pillTxt = state === 'ok' ? 'Cumple el mínimo' : state === 'bad' ? 'Por debajo del mínimo' : 'Sin datos';
+    $('result').setAttribute('data-state', state);
+    $('mbar').setAttribute('data-state', state);
+    $('rMargin').textContent = marginTxt;
+    $('mMargin').textContent = marginTxt;
+    $('rPill').textContent = pillTxt;
+    $('mPill').textContent = pillTxt;
+
+    // Medidor
+    var scaleMax = Math.max(0.6, m + 0.2);
+    var fillW = margin === null ? 0 : clamp(margin, 0, scaleMax) / scaleMax * 100;
+    var markL = m / scaleMax * 100;
+    $('gFill').style.width = fillW + '%';
+    $('gMark').style.left = 'calc(' + markL + '% - 1px)';
+    var gl = $('gLabel');
+    gl.style.left = markL + '%';
+    gl.textContent = 'mín. ' + pc(m);
+
+    // Cifras
+    var minProfit = m * F;
+    var diff = profit - minProfit;
+    $('rF').textContent = eur(F);
+    $('rC').textContent = eur(C);
+    $('rP').textContent = eur(profit);
+    $('rMin').textContent = eur(minProfit);
+    var rd = $('rDiff');
+    rd.textContent = F > 0 ? signedEur(diff) : eur(0);
+    rd.className = 'num' + (F > 0 ? (diff >= -1e-9 ? ' pos' : ' neg') : '');
+
+    // Recomendación
+    var adv = $('advice');
+    if (state === 'empty') {
+      adv.innerHTML = 'Introduce la facturación para ver el margen de la operación.';
+    } else if (state === 'ok') {
+      adv.innerHTML = '<strong>La operación cumple el mínimo.</strong> Tiene ' + eur(Math.max(0, diff)) +
+        ' de beneficio por encima del ' + pc(m) + '. Los costes totales podrían llegar a ' + eur(F * (1 - m)) +
+        ' sin bajar del mínimo.';
+    } else {
+      var short = minProfit - profit;
+      var x = C / (1 - m) - F;
+      var html = '<strong>La operación no llega al mínimo.</strong> Faltan ' + eur(short) +
+        ' de beneficio para alcanzar el ' + pc(m) + '. Opciones:<ul>' +
+        '<li>Subir la facturación en ' + eur(x) + ' (mobiliario final o transporte + personal).</li>';
+      if (short <= vari + 1e-9) html += '<li>Bajar los costes variables en ' + eur(short) + '.</li>';
+      html += '</ul>';
+      adv.innerHTML = html;
+    }
+
+    // Reparto de la facturación
+    var total = Math.max(F, C);
+    var items = [
+      { k: 'tr', label: 'Transporte', v: tr },
+      { k: 'pe', label: 'Personal', v: pe },
+      { k: 'ot', label: 'Otros costes', v: ot },
+      { k: 'fijos', label: 'Costes fijos', v: fijos },
+      { k: 'ben', label: 'Beneficio', v: Math.max(0, profit) }
+    ];
+    var stack = $('stack'), legend = $('legend');
+    stack.innerHTML = '';
+    legend.innerHTML = '';
+    if (total > 0) {
+      items.forEach(function (it) {
+        if (it.v <= 0) return;
+        var seg = document.createElement('i');
+        seg.style.flexBasis = (it.v / total * 100) + '%';
+        seg.style.background = COLORS[it.k];
+        seg.title = it.label;
+        stack.appendChild(seg);
+      });
+      items.forEach(function (it) {
+        if (it.v <= 0 && it.k !== 'ben') return;
+        var li = document.createElement('li');
+        var sw = document.createElement('span');
+        sw.className = 'sw';
+        sw.style.background = COLORS[it.k];
+        var name = document.createElement('span');
+        name.textContent = it.label;
+        var amt = document.createElement('span');
+        amt.className = 'amt num';
+        var share = F > 0 ? ' · ' + pct1.format(it.v / F * 100) + NBSP + '%' : '';
+        amt.textContent = eur(it.v) + share;
+        li.appendChild(sw); li.appendChild(name); li.appendChild(amt);
+        legend.appendChild(li);
+      });
+    }
+  }
+
+  function hideNote() { $('exNote').hidden = true; }
+
+  moneyIds.forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () { hideNote(); update(); });
+    el.addEventListener('focus', function () { el.select(); });
+    el.addEventListener('blur', function () {
+      var raw = el.value.trim();
+      el.value = raw === '' ? '' : numFmt.format(Math.max(0, parse(raw)));
+      update();
+    });
+  });
+
+  var defaults = { fixedPct: '28', disc: '34', minPct: '25' };
+  Object.keys(defaults).forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', update);
+    el.addEventListener('focus', function () { el.select(); });
+    el.addEventListener('blur', function () {
+      if (el.value.trim() === '') el.value = defaults[id];
+      update();
+    });
+  });
+
+  $('btnExample').addEventListener('click', function () {
+    $('exNote').hidden = false;
+    setVals(EXAMPLE);
+  });
+  $('btnClear').addEventListener('click', function () {
+    hideNote();
+    setVals({});
+    $('mob').focus();
+  });
+
+  setVals(EXAMPLE);
+})();
+</script>
+
+</body></html>
