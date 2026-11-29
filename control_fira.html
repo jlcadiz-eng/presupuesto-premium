@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Control Fira · Premium Delevent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: resumen arriba y cuatro vistas de trabajo (elementos, matriz, personas, actividad). Los datos son compartidos y se guardan en una lista de SharePoint a través de un flujo. */
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#16202A; --muted:#5C6773; --line:#DDE1E6;
+  --accent:#0E6B73; --accent-soft:#D8EEF0; --accent-pale:#EEF7F8;
+  --internal:#3C5AA8; --fira:#8A3FB5;
+  --warn:#9A5B00; --warn-bg:#FFF1D6;
+  --danger:#B3261E;
+  --shadow:0 1px 2px rgba(22,32,42,.06),0 4px 14px rgba(22,32,42,.05);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10161C; --surface:#18212A; --ink:#E8EDF2; --muted:#9AA7B3; --line:#2B3744;
+    --accent:#3FB6BF; --accent-soft:#17484D; --accent-pale:#143036;
+    --internal:#8CA6EA; --fira:#C79BEA;
+    --warn:#F2B654; --warn-bg:#3A2D12; --danger:#FF8A80;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10161C; --surface:#18212A; --ink:#E8EDF2; --muted:#9AA7B3; --line:#2B3744;
+  --accent:#3FB6BF; --accent-soft:#17484D; --accent-pale:#143036;
+  --internal:#8CA6EA; --fira:#C79BEA;
+  --warn:#F2B654; --warn-bg:#3A2D12; --danger:#FF8A80;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+h1{font-family:var(--f-display);font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);text-align:left}
+.tile b{display:block;font-family:var(--f-display);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{color:var(--muted);font-size:13px}
+.tile.warn{background:var(--warn-bg);border-color:transparent}
+.tile.warn b,.tile.warn span{color:var(--warn)}
+button.tile{cursor:pointer}
+button.tile:hover{border-color:var(--accent)}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:600;color:var(--muted);white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar .grow{flex:1 1 200px}
+input[type=text],input[type=url],input[type=search],select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical;min-height:70px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#06262A}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#06262A}
+.btn.danger{color:var(--danger)}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 14px 12px 18px;position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 4px 4px 0;background:var(--internal)}
+.card.fira::before{background:var(--fira)}
+.card h3{font-family:var(--f-display);font-size:18px;margin:0;line-height:1.2;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--accent-pale);color:var(--accent)}
+.tag.internal{color:var(--internal);background:color-mix(in srgb,var(--internal) 12%,transparent)}
+.tag.fira{color:var(--fira);background:color-mix(in srgb,var(--fira) 12%,transparent)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.desc{margin:0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;margin:0}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;overflow-wrap:anywhere}
+.people-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.av{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:700;color:#fff;position:relative}
+.av.lvl-ADM{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.av.lvl-E{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--accent-soft)}
+.av.lvl-A{opacity:.55}
+.counts{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+a.btn{text-decoration:none;display:inline-block;color:inherit}
+/* matrix */
+.mwrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:72vh}
+table.matrix{border-collapse:separate;border-spacing:0;min-width:100%}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);padding:0;background:var(--surface)}
+.matrix thead th{position:sticky;top:0;z-index:2;font-size:13px;font-weight:600;vertical-align:bottom;padding:8px 6px;min-width:112px;max-width:150px;text-align:center}
+.matrix thead tr:first-child th{top:0;font-size:12px;color:#fff;padding:5px}
+.matrix thead tr:first-child th.g-internal{background:var(--internal)}
+.matrix thead tr:first-child th.g-fira{background:var(--fira)}
+:root[data-theme="dark"] .matrix thead tr:first-child th{color:#10161C}
+.matrix thead tr:nth-child(2) th{top:27px}
+.matrix th.rowh{position:sticky;left:0;z-index:1;text-align:left;min-width:170px;padding:7px 12px;font-weight:600;border-right:1px solid var(--line)}
+.matrix thead th.rowh{z-index:3}
+.matrix thead tr:first-child th.rowh{color:var(--ink);font-size:13px;padding:8px 12px}
+.matrix th.rowh small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.matrix tbody tr:hover th,.matrix tbody tr:hover td{background:var(--accent-pale)}
+.cell{width:100%;height:100%;min-height:46px;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
+.lvl{display:inline-flex;min-width:42px;justify-content:center;border-radius:7px;padding:4px 6px;font-size:12px;font-weight:700}
+.lvl.ADM{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .lvl.ADM{color:#06262A}
+.lvl.E{background:var(--accent-soft);color:var(--accent)}
+.lvl.A{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.lvl.N{color:var(--line);border:1px dashed var(--line);font-weight:500}
+.cell:hover .lvl.N{color:var(--muted);border-color:var(--muted)}
+.matrix tfoot td{position:sticky;bottom:0;font-size:12px;color:var(--muted);text-align:center;padding:6px;background:var(--surface);border-top:1px solid var(--line)}
+.matrix tfoot th{position:sticky;bottom:0;left:0;background:var(--surface);font-size:12px;color:var(--muted);padding:6px 12px;text-align:left;border-top:1px solid var(--line)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.pop{position:fixed;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:190px}
+.pop button{display:flex;gap:8px;align-items:center;background:none;border:0;border-radius:6px;padding:6px 8px;text-align:left}
+.pop button:hover,.pop button[aria-checked="true"]{background:var(--accent-pale)}
+.pop .t{font-size:12px;color:var(--muted);padding:2px 8px 4px}
+/* people & log */
+.log{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.log li{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.log li:last-child{border-bottom:0}
+.log time{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.pitems{display:flex;flex-direction:column;gap:4px;font-size:13px;margin:0;padding:0;list-style:none}
+.pitems li{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+/* modal + toast */
+.scrim{position:fixed;inset:0;background:rgba(10,16,22,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow:auto}
+.modal{background:var(--surface);border-radius:14px;padding:20px;width:100%;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal h2{font-family:var(--f-display);margin:0 0 12px;font-size:21px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:600}
+.field small{color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:70;max-width:90vw;font-weight:500}
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Control Fira</h1>
+      <p class="sub">Todo lo que el equipo usa para trabajar con Fira, quién tiene acceso a cada cosa y dónde está. Un solo sitio, con los cambios a la vista de todos.</p>
+    </div>
+    <div class="chips" id="hdr-actions"></div>
+  </header>
+  <div id="notice" role="status"></div>
+  <input type="file" id="imp" accept=".json,application/json" hidden>
+  <section class="tiles" id="tiles" aria-label="Resumen"></section>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="items" aria-selected="true">Elementos</button>
+    <button role="tab" data-tab="matrix" aria-selected="false">Matriz de accesos</button>
+    <button role="tab" data-tab="people" aria-selected="false">Personas</button>
+    <button role="tab" data-tab="log" aria-selected="false">Actividad</button>
+  </nav>
+  <main id="view"></main>
+</div>
+<div id="layer"></div>
+
+<script>
+"use strict";
+var LEVELS = ["ADM","E","A"];
+var LVL_NAME = {ADM:"Administrador",E:"Edición",A:"Consulta",N:"Sin acceso"};
+var KINDS = ["Herramienta","Calendario","Archivo","Enlace","Otro"];
+var S = {people:[],items:[],access:{},log:[],loaded:{},tab:"items",group:"all",q:"",pq:"",db:null,uid:null,names:{},canWrite:true};
+var AV_COLORS = ["#0E6B73","#3C5AA8","#8A3FB5","#B3501E","#2F7D4F","#A63D6B","#5B6B7A","#8A6D00"];
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function initials(n){var p=String(n||"?").trim().split(/\s+/);return (p[0][0]+(p[1]?p[1][0]:"")).toUpperCase();}
+function colorOf(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))|0;return AV_COLORS[Math.abs(h)%AV_COLORS.length];}
+function safeUrl(u){u=String(u||"").trim();if(!u)return "";if(!/^https?:\/\//i.test(u))u="https://"+u;return /^https:\/\//i.test(u)?u:"";}
+function lvl(p,i){return S.access[p+"__"+i]||"N";}
+function byOrder(a,b){return (a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name),"es");}
+function personName(id){var p=S.people.find(function(x){return x.id===id});return p?p.name:"";}
+function itemName(id){var p=S.items.find(function(x){return x.id===id});return p?p.name:"";}
+function toast(msg){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},3200);}
+
+/* ---------- data ---------- */
+/* Conexión con dos flujos de Power Automate que leen y escriben el archivo control-fira-datos.json de SharePoint. */
+var FLOW_READ_URL = "https://default3283f48758a341e88fce4b83155bc6.f8.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/413352ca3f754a28b83a90cf18f97873/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=AYINNrFWY3U6EcHf6pMhPPwuoeYutqp4KTjEIxLObEg";
+var FLOW_WRITE_URL = "https://default3283f48758a341e88fce4b83155bc6.f8.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/9aa4671cf7824785ad29a9d804b2cf4a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=mtlC-aN5dL9_OqdWLWhuwSm752EriYOYD4tmIgDs2Ak";
+var POLL_MS = 60000;
+var SK_CODE = "fira_codigo_v1", SK_ME = "fira_yo_v1";
+var store = {}, pending = 0;
+S.sync = {state:"init", at:0};
+try{S.uid = localStorage.getItem(SK_ME) || null;}catch(e){}
+
+function getCode(){try{return localStorage.getItem(SK_CODE)||"";}catch(e){return "";}}
+function sig(o){return Object.keys(o).sort().map(function(k){return k+"="+JSON.stringify(o[k]);}).join("|");}
+
+async function api(action,path,data){
+  var url=action==="list"?FLOW_READ_URL:FLOW_WRITE_URL;
+  if(!/^https:\/\//i.test(url))throw new Error("config");
+  var body={action:action,code:getCode()};
+  if(path)body.path=path;
+  if(data!==undefined)body.data=data;
+  /* text/plain evita la comprobación previa (preflight) del navegador */
+  var r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(body)});
+  if(r.status===403)throw new Error("code");
+  if(!r.ok)throw new Error("http"+r.status);
+  return r.json();
+}
+
+var LISTS = {
+  people:function(r){S.people=r.sort(byOrder);},
+  items:function(r){S.items=r.sort(byOrder);},
+  access:function(r){var m={};r.forEach(function(x){if(x.p&&x.i&&x.l)m[x.p+"__"+x.i]=x.l;});S.access=m;},
+  log:function(r){S.log=r.sort(function(a,b){return (b.t||0)-(a.t||0)}).slice(0,80);}
+};
+function docsOf(name){
+  var out=[];
+  Object.keys(store).forEach(function(k){
+    if(k.indexOf(name+"/")===0){var o={},d=store[k];for(var f in d)o[f]=d[f];o.id=k.slice(name.length+1);out.push(o);}
+  });
+  return out;
+}
+function emit(name){S.loaded[name]=true;LISTS[name](docsOf(name));}
+function emitAll(){Object.keys(LISTS).forEach(emit);render();}
+
+function failToast(e){
+  var m=e&&e.message;
+  if(m==="code"){S.sync={state:"code",at:S.sync.at};askCode();return;}
+  toast(m==="config"?"Falta configurar la conexión.":"No se ha podido guardar el cambio. Revisa la conexión e inténtalo de nuevo.");
+}
+async function pull(){
+  if(pending>0)return;
+  try{
+    var all=await api("list");
+    if(!all||typeof all!=="object"||Array.isArray(all))throw new Error("http");
+    var o={};
+    Object.keys(all).forEach(function(k){if(all[k]!==null&&typeof all[k]==="object")o[k]=all[k];});
+    if(pending>0)return;
+    var changed=!S.loaded.items||sig(o)!==sig(store);
+    store=o;S.sync={state:"ok",at:Date.now()};
+    if(changed)emitAll();else render();
+  }catch(e){
+    S.sync={state:e.message==="code"?"code":e.message==="config"?"config":"err",at:S.sync.at};
+    render();
+  }
+}
+async function save(path,obj){
+  var coll=path.split("/")[0],prev=store[path];
+  store[path]=JSON.parse(JSON.stringify(obj));emit(coll);render();
+  pending++;
+  try{await api("set",path,obj);pending--;S.sync={state:"ok",at:Date.now()};return true;}
+  catch(e){pending--;if(prev===undefined)delete store[path];else store[path]=prev;emit(coll);render();failToast(e);return false;}
+}
+async function remove(path){
+  var coll=path.split("/")[0],prev=store[path];
+  delete store[path];emit(coll);render();
+  pending++;
+  try{await api("del",path);pending--;S.sync={state:"ok",at:Date.now()};return true;}
+  catch(e){pending--;if(prev!==undefined)store[path]=prev;emit(coll);render();failToast(e);return false;}
+}
+async function logit(text){
+  await save("log/"+uid("l"),{t:Date.now(),by:S.uid||"",text:text});
+  var ks=Object.keys(store).filter(function(k){return k.indexOf("log/")===0;});
+  if(ks.length>200){ks.sort(function(a,b){return (store[a].t||0)-(store[b].t||0);});for(var i=0;i<50;i++)await remove(ks[i]);}
+}
+
+function download(name,text,type){
+  var b=new Blob([text],{type:type}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},600);
+}
+function askCode(){
+  openModal('<h2>Código del equipo</h2><form id="f-code"><div class="field"><label for="c-code">Código de acceso</label><input type="password" id="c-code" required autocomplete="off"><small>Te lo ha pasado Jose. Solo se pide la primera vez en cada navegador.</small></div><div class="foot"><button type="button" class="btn" data-act="close">Ahora no</button><button type="submit" class="btn primary">Entrar</button></div></form>');
+}
+async function boot(){
+  if(!getCode()&&/^https:\/\//i.test(FLOW_READ_URL))askCode();else pull();
+  setInterval(function(){if(!document.hidden)pull();},POLL_MS);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)pull();});
+}
+
+/* ---------- render ---------- */
+function render(){
+  var h=document.getElementById("hdr-actions");
+  var me='<select id="me" aria-label="Quién eres" style="width:auto">'+opt("","Soy… (elige tu nombre)",!S.uid)+S.people.map(function(p){return opt(p.id,p.name,p.id===S.uid)}).join("")+'</select>';
+  h.innerHTML=me+'<button class="btn primary" data-act="new-item">+ Añadir elemento</button><button class="btn" data-act="new-person">+ Añadir persona</button><button class="btn" data-act="refresh">Actualizar</button><button class="btn" data-act="export-csv">Descargar matriz (Excel)</button><button class="btn" data-act="export-json">Copia de seguridad</button>';
+  renderNotice();
+  renderTiles();
+  var tabs=document.querySelectorAll("#tabs button");
+  Array.prototype.forEach.call(tabs,function(b){b.setAttribute("aria-selected",b.dataset.tab===S.tab?"true":"false");});
+  var v=document.getElementById("view");
+  var keepScroll=null;
+  if(S.tab==="matrix"){var mw=v.querySelector(".mwrap");if(mw)keepScroll=[mw.scrollLeft,mw.scrollTop];}
+  var focusId=document.activeElement&&document.activeElement.id;var selStart=document.activeElement&&document.activeElement.selectionStart;
+  v.innerHTML=S.tab==="items"?viewItems():S.tab==="matrix"?viewMatrix():S.tab==="people"?viewPeople():viewLog();
+  if(keepScroll){var m2=v.querySelector(".mwrap");if(m2){m2.scrollLeft=keepScroll[0];m2.scrollTop=keepScroll[1];}}
+  if(focusId){var f=document.getElementById(focusId);if(f){f.focus();try{f.setSelectionRange(selStart,selStart);}catch(e){}}}
+}
+function renderNotice(){
+  var n=document.getElementById("notice"),s=S.sync.state,h="";
+  if(s==="config")h='<div class="notice"><b>Falta la conexión.</b> Hay que pegar las URL de los flujos de Power Automate en el archivo (FLOW_READ_URL y FLOW_WRITE_URL).</div>';
+  else if(s==="code")h='<div class="notice"><b>Falta el código del equipo.</b> Sin él no se pueden ver ni guardar datos. <button class="btn small" data-act="ask-code" style="margin-left:8px">Introducir código</button></div>';
+  else if(s==="err")h='<div class="notice"><b>Sin conexión con el servidor.</b> Se reintentará solo. <button class="btn small" data-act="refresh" style="margin-left:8px">Reintentar</button></div>';
+  else if(s==="ok"&&S.loaded.items&&!Object.keys(store).length)h='<div class="notice"><b>La lista está vacía.</b> El archivo de datos está vacío; carga el de datos iniciales para empezar. <button class="btn small" data-act="import" style="margin-left:8px">Cargar datos iniciales</button></div>';
+  else if(s==="ok"&&S.sync.at)h='<p class="counts" style="margin:0 0 10px">Sincronizado a las '+new Date(S.sync.at).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+'. Los cambios los ve todo el equipo.</p>';
+  n.innerHTML=h;
+}
+function noAdmin(){return S.items.filter(function(it){return !S.people.some(function(p){return lvl(p.id,it.id)==="ADM";});});}
+function renderTiles(){
+  var internal=S.items.filter(function(i){return i.group!=="fira"}).length,fira=S.items.length-internal;
+  var na=noAdmin().length,nl=S.items.filter(function(i){return !safeUrl(i.url)}).length;
+  var t=document.getElementById("tiles");
+  t.innerHTML=
+   '<div class="tile"><b>'+S.items.length+'</b><span>Elementos ('+internal+' internos, '+fira+' con Fira)</span></div>'+
+   '<div class="tile"><b>'+S.people.length+'</b><span>Personas del equipo</span></div>'+
+   '<button class="tile'+(na?' warn':'')+'" data-act="goto" data-tab="items" data-filter="noadmin"><b>'+na+'</b><span>Elementos sin administrador</span></button>'+
+   '<button class="tile'+(nl?' warn':'')+'" data-act="goto" data-tab="items" data-filter="nolink"><b>'+nl+'</b><span>Elementos sin enlace</span></button>';
+}
+function stats(it){
+  var c={ADM:0,E:0,A:0};S.people.forEach(function(p){var l=lvl(p.id,it.id);if(c[l]!==undefined)c[l]++;});return c;
+}
+function viewItems(){
+  if(!S.loaded.items)return '<div class="empty">Cargando elementos…</div>';
+  var q=S.q.toLowerCase();
+  var list=S.items.filter(function(i){
+    if(S.group==="internal"&&i.group==="fira")return false;
+    if(S.group==="fira"&&i.group!=="fira")return false;
+    if(S.group==="noadmin"&&noAdmin().indexOf(i)<0)return false;
+    if(S.group==="nolink"&&safeUrl(i.url))return false;
+    if(q&&(i.name+" "+(i.desc||"")+" "+(i.where||"")+" "+(i.kind||"")).toLowerCase().indexOf(q)<0)return false;
+    return true;});
+  var chip=function(k,l){return '<button class="chip" data-act="group" data-g="'+k+'" aria-pressed="'+(S.group===k)+'">'+l+'</button>';};
+  var out='<div class="bar"><div class="chips">'+chip("all","Todos")+chip("internal","Uso interno")+chip("fira","Compartido con Fira")+
+    (S.group==="noadmin"?chip("noadmin","Sin administrador"):"")+(S.group==="nolink"?chip("nolink","Sin enlace"):"")+
+    '</div><div class="grow"><input type="search" id="q-items" placeholder="Buscar elemento, ubicación o tipo" value="'+esc(S.q)+'" aria-label="Buscar elemento"></div></div>';
+  if(!list.length)return out+'<div class="empty">'+(S.items.length?'Ningún elemento coincide con el filtro.':'Todavía no hay elementos. Pulsa «Añadir elemento» para crear el primero.')+'</div>';
+  out+='<div class="grid">'+list.map(function(i){
+    var url=safeUrl(i.url),c=stats(i),fira=i.group==="fira";
+    var holders=S.people.filter(function(p){return lvl(p.id,i.id)!=="N";}).sort(function(a,b){return LEVELS.indexOf(lvl(a.id,i.id))-LEVELS.indexOf(lvl(b.id,i.id));});
+    var avs=holders.slice(0,12).map(function(p){return '<span class="av lvl-'+lvl(p.id,i.id)+'" style="background:'+colorOf(p.id)+'" title="'+esc(p.name)+' · '+LVL_NAME[lvl(p.id,i.id)]+'">'+esc(initials(p.name))+'</span>';}).join("")+(holders.length>12?'<span class="counts">+'+(holders.length-12)+'</span>':"");
+    return '<article class="card'+(fira?' fira':'')+'"><div class="tags"><span class="tag '+(fira?'fira':'internal')+'">'+(fira?'Compartido con Fira':'Uso interno')+'</span><span class="tag">'+esc(i.kind||"Otro")+'</span>'+(c.ADM?'':'<span class="tag warn">Sin administrador</span>')+(url?'':'<span class="tag warn">Sin enlace</span>')+'</div>'+
+      '<h3>'+esc(i.name)+'</h3>'+
+      '<p class="desc">'+(i.desc?esc(i.desc):'Sin descripción. Edita el elemento para añadirla.')+'</p>'+
+      '<dl class="meta"><dt>Responsable</dt><dd>'+(personName(i.owner)?esc(personName(i.owner)):'Sin asignar')+'</dd><dt>Dónde está</dt><dd>'+(i.where?esc(i.where):'—')+'</dd><dt>Se actualiza</dt><dd>'+(i.freq?esc(i.freq):'—')+'</dd>'+(fira&&i.firaWho?'<dt>Con quién en Fira</dt><dd>'+esc(i.firaWho)+'</dd>':'')+'</dl>'+
+      '<div class="people-row">'+(avs||'<span class="counts">Nadie tiene acceso asignado</span>')+'</div>'+
+      '<div class="counts">'+c.ADM+' admin · '+c.E+' edición · '+c.A+' consulta</div>'+
+      '<div class="actions">'+(url?'<a class="btn primary small" href="'+esc(url)+'" target="_blank" rel="noopener">Abrir</a>':'<button class="btn small" data-act="edit-item" data-id="'+esc(i.id)+'">Añadir enlace</button>')+
+      '<button class="btn small" data-act="goto" data-tab="matrix">Accesos</button><button class="btn small" data-act="edit-item" data-id="'+esc(i.id)+'">Editar</button></div></article>';
+  }).join("")+'</div>';
+  return out;
+}
+function viewMatrix(){
+  if(!S.loaded.items||!S.loaded.people)return '<div class="empty">Cargando matriz…</div>';
+  if(!S.items.length||!S.people.length)return '<div class="empty">Añade al menos un elemento y una persona para ver la matriz.</div>';
+  var q=S.pq.toLowerCase();
+  var people=S.people.filter(function(p){return !q||(p.name+" "+(p.role||"")).toLowerCase().indexOf(q)>=0;});
+  var internal=S.items.filter(function(i){return i.group!=="fira"}),fira=S.items.filter(function(i){return i.group==="fira"});
+  var items=internal.concat(fira);
+  var out='<div class="bar"><div class="legend"><span><i class="lvl ADM">ADM</i> Administrador</span><span><i class="lvl E">E</i> Edición</span><span><i class="lvl A">A</i> Consulta</span><span><i class="lvl N">–</i> Sin acceso</span></div><div class="grow"><input type="search" id="q-people" placeholder="Filtrar personas" value="'+esc(S.pq)+'" aria-label="Filtrar personas"></div><button class="btn small" data-act="copy-matrix">Copiar matriz para Excel</button></div>';
+  out+='<div class="mwrap"><table class="matrix"><thead><tr><th class="rowh" rowspan="2">Persona</th>'+
+    (internal.length?'<th class="g-internal" colspan="'+internal.length+'">Uso interno</th>':'')+(fira.length?'<th class="g-fira" colspan="'+fira.length+'">Compartido con Fira</th>':'')+'</tr><tr>'+
+    items.map(function(i){var u=safeUrl(i.url);return '<th scope="col">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(i.name)+'</a>':esc(i.name))+'</th>';}).join("")+'</tr></thead><tbody>'+
+    people.map(function(p){return '<tr><th class="rowh" scope="row">'+esc(p.name)+(p.role?'<small>'+esc(p.role)+'</small>':'')+'</th>'+items.map(function(i){var l=lvl(p.id,i.id);return '<td><button class="cell" data-act="cell" data-p="'+esc(p.id)+'" data-i="'+esc(i.id)+'" aria-label="'+esc(p.name+' en '+i.name+': '+LVL_NAME[l])+'"><span class="lvl '+l+'">'+(l==="N"?"–":l)+'</span></button></td>';}).join("")+'</tr>';}).join("")+
+    '</tbody><tfoot><tr><th scope="row">Con acceso</th>'+items.map(function(i){var n=S.people.filter(function(p){return lvl(p.id,i.id)!=="N"}).length;return '<td>'+n+' de '+S.people.length+'</td>';}).join("")+'</tr></tfoot></table></div>';
+  return out;
+}
+function viewPeople(){
+  if(!S.loaded.people)return '<div class="empty">Cargando personas…</div>';
+  var out='<div class="bar"><div class="grow"><input type="search" id="q-pp" placeholder="Buscar persona" value="'+esc(S.pq)+'" aria-label="Buscar persona"></div></div>';
+  var q=S.pq.toLowerCase();
+  var list=S.people.filter(function(p){return !q||(p.name+" "+(p.role||"")).toLowerCase().indexOf(q)>=0;});
+  if(!list.length)return out+'<div class="empty">No hay personas que mostrar.</div>';
+  return out+'<div class="grid">'+list.map(function(p){
+    var mine=S.items.filter(function(i){return lvl(p.id,i.id)!=="N";});
+    return '<article class="card"><div class="people-row"><span class="av" style="background:'+colorOf(p.id)+';width:38px;height:38px;font-size:14px">'+esc(initials(p.name))+'</span><div><h3>'+esc(p.name)+'</h3><div class="counts">'+(p.role?esc(p.role):'Sin cargo indicado')+'</div></div></div>'+
+      (mine.length?'<ul class="pitems">'+mine.map(function(i){var l=lvl(p.id,i.id);return '<li><span>'+esc(i.name)+'</span><span class="lvl '+l+'">'+l+'</span></li>';}).join("")+'</ul>':'<p class="desc">No tiene acceso a ningún elemento.</p>')+
+      '<div class="actions"><button class="btn small" data-act="edit-person" data-id="'+esc(p.id)+'">Editar</button><button class="btn small" data-act="goto" data-tab="matrix">Ver en la matriz</button></div></article>';
+  }).join("")+'</div>';
+}
+function viewLog(){
+  if(!S.loaded.log)return '<div class="empty">Cargando actividad…</div>';
+  if(!S.log.length)return '<div class="empty">Todavía no hay cambios registrados.</div>';
+  return '<ul class="log">'+S.log.map(function(l){var d=new Date(l.t||0);var who=personName(l.by);
+    return '<li><span>'+esc(l.text)+(who?' <span class="counts">· '+esc(who)+'</span>':'')+'</span><time datetime="'+d.toISOString()+'">'+d.toLocaleString("es-ES",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+'</time></li>';}).join("")+'</ul>';
+}
+function resolveLogNames(){}
+
+/* ---------- modals ---------- */
+function closeLayer(){document.getElementById("layer").innerHTML="";}
+function openModal(html){var l=document.getElementById("layer");l.innerHTML='<div class="scrim" data-act="scrim"><div class="modal" role="dialog" aria-modal="true">'+html+'</div></div>';var f=l.querySelector("input,select,textarea,button");if(f)f.focus();}
+function opt(v,l,sel){return '<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(l)+'</option>';}
+function itemForm(id){
+  var it=id?S.items.find(function(x){return x.id===id}):null;it=it||{group:"internal",kind:"Herramienta"};
+  openModal('<h2>'+(id?'Editar elemento':'Nuevo elemento')+'</h2><form id="f-item" data-id="'+esc(id||"")+'">'+
+   '<div class="field"><label for="i-name">Nombre</label><input type="text" id="i-name" required value="'+esc(it.name)+'"></div>'+
+   '<div class="row2"><div class="field"><label for="i-group">Grupo</label><select id="i-group">'+opt("internal","Uso interno",it.group!=="fira")+opt("fira","Compartido con Fira",it.group==="fira")+'</select></div>'+
+   '<div class="field"><label for="i-kind">Tipo</label><select id="i-kind">'+KINDS.map(function(k){return opt(k,k,k===it.kind)}).join("")+'</select></div></div>'+
+   '<div class="field"><label for="i-desc">Descripción</label><textarea id="i-desc">'+esc(it.desc)+'</textarea></div>'+
+   '<div class="field"><label for="i-url">Enlace</label><input type="url" id="i-url" placeholder="https://" value="'+esc(it.url)+'"><small>Enlace al archivo o a la herramienta. Debe empezar por https.</small></div>'+
+   '<div class="row2"><div class="field"><label for="i-owner">Responsable</label><select id="i-owner">'+opt("","Sin asignar",!it.owner)+S.people.map(function(p){return opt(p.id,p.name,p.id===it.owner)}).join("")+'</select></div>'+
+   '<div class="field"><label for="i-freq">Cada cuánto se actualiza</label><input type="text" id="i-freq" placeholder="Diaria, por evento…" value="'+esc(it.freq)+'"></div></div>'+
+   '<div class="field"><label for="i-where">Dónde está</label><input type="text" id="i-where" placeholder="SharePoint, Fira Order, correo…" value="'+esc(it.where)+'"></div>'+
+   '<div class="field"><label for="i-fira">Con quién en Fira (si se comparte)</label><input type="text" id="i-fira" value="'+esc(it.firaWho)+'"></div>'+
+   '<div class="foot">'+(id?'<button type="button" class="btn danger" data-act="del-item" data-id="'+esc(id)+'" style="margin-right:auto">Quitar elemento</button>':'')+'<button type="button" class="btn" data-act="close">Cancelar</button><button type="submit" class="btn primary">Guardar</button></div></form>');
+}
+function personForm(id){
+  var p=id?S.people.find(function(x){return x.id===id}):null;p=p||{};
+  openModal('<h2>'+(id?'Editar persona':'Nueva persona')+'</h2><form id="f-person" data-id="'+esc(id||"")+'">'+
+   '<div class="field"><label for="p-name">Nombre</label><input type="text" id="p-name" required value="'+esc(p.name)+'"></div>'+
+   '<div class="field"><label for="p-role">Cargo o función</label><input type="text" id="p-role" value="'+esc(p.role)+'"></div>'+
+   (id?'':'<div class="field"><label for="p-clone">Copiar los accesos de</label><select id="p-clone">'+opt("","Nadie, empieza sin accesos",true)+S.people.map(function(x){return opt(x.id,x.name,false)}).join("")+'</select><small>Útil para dar de alta a alguien con el mismo perfil que otra persona.</small></div>')+
+   '<div class="foot">'+(id?'<button type="button" class="btn danger" data-act="del-person" data-id="'+esc(id)+'" style="margin-right:auto">Quitar persona</button>':'')+'<button type="button" class="btn" data-act="close">Cancelar</button><button type="submit" class="btn primary">Guardar</button></div></form>');
+}
+function confirmBox(text,act,id){
+  openModal('<h2>¿Seguro?</h2><p>'+esc(text)+'</p><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn danger" data-act="'+act+'" data-id="'+esc(id)+'">Quitar</button></div>');
+}
+function popMenu(btn){
+  closePop();
+  var p=btn.dataset.p,i=btn.dataset.i,cur=lvl(p,i),r=btn.getBoundingClientRect();
+  var d=document.createElement("div");d.className="pop";d.id="pop";d.setAttribute("role","menu");
+  d.innerHTML='<div class="t">'+esc(personName(p))+' · '+esc(itemName(i))+'</div>'+["ADM","E","A","N"].map(function(l){return '<button role="menuitemradio" aria-checked="'+(l===cur)+'" data-act="setlvl" data-p="'+esc(p)+'" data-i="'+esc(i)+'" data-l="'+l+'"><span class="lvl '+l+'">'+(l==="N"?"–":l)+'</span>'+LVL_NAME[l]+'</button>';}).join("");
+  document.body.appendChild(d);
+  var w=d.offsetWidth,h=d.offsetHeight;
+  d.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";
+  d.style.top=(r.bottom+h+8>innerHeight?Math.max(8,r.top-h-4):r.bottom+4)+"px";
+  var a=d.querySelector('[aria-checked="true"]');if(a)a.focus();
+}
+function closePop(){var d=document.getElementById("pop");if(d)d.remove();}
+async function setLevel(p,i,l){
+  var old=lvl(p,i);if(old===l)return;
+  var ok=l==="N"?await remove("access/"+p+"__"+i):await save("access/"+p+"__"+i,{p:p,i:i,l:l});
+  if(ok)await logit(personName(p)+" · "+itemName(i)+": "+LVL_NAME[old]+" → "+LVL_NAME[l]);
+}
+function matrixTSV(){
+  var internal=S.items.filter(function(i){return i.group!=="fira"}),fira=S.items.filter(function(i){return i.group==="fira"}),items=internal.concat(fira);
+  var lines=[["Persona","Cargo"].concat(items.map(function(i){return i.name})).join("\t")];
+  S.people.forEach(function(p){lines.push([p.name,p.role||""].concat(items.map(function(i){var l=lvl(p.id,i.id);return l==="N"?"-":l})).join("\t"));});
+  return lines.join("\n");
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async function(e){
+  var pop=document.getElementById("pop");
+  if(pop&&!e.target.closest("#pop")&&!e.target.closest('[data-act="cell"]'))closePop();
+  var t=e.target.closest("[data-act]");if(!t)return;
+  var a=t.dataset.act;
+  if(a==="scrim"){if(e.target===t)closeLayer();return;}
+  if(a==="close"){closeLayer();return;}
+  if(a==="group"){S.group=t.dataset.g;render();return;}
+  if(a==="goto"){S.tab=t.dataset.tab;if(t.dataset.filter){S.group=t.dataset.filter;}else if(t.dataset.tab==="items"&&(S.group==="noadmin"||S.group==="nolink")){S.group="all";}render();window.scrollTo({top:0});return;}
+  if(a==="new-item"){itemForm();return;}
+  if(a==="edit-item"){itemForm(t.dataset.id);return;}
+  if(a==="new-person"){personForm();return;}
+  if(a==="edit-person"){personForm(t.dataset.id);return;}
+  if(a==="del-item"){confirmBox("Se quitará «"+itemName(t.dataset.id)+"» y todos sus accesos. Esta acción no se puede deshacer.","do-del-item",t.dataset.id);return;}
+  if(a==="del-person"){confirmBox("Se quitará a "+personName(t.dataset.id)+" y todos sus accesos. Esta acción no se puede deshacer.","do-del-person",t.dataset.id);return;}
+  if(a==="do-del-item"){var id=t.dataset.id,nm=itemName(id);closeLayer();
+    for(var k=0;k<S.people.length;k++){if(lvl(S.people[k].id,id)!=="N")await remove("access/"+S.people[k].id+"__"+id);}
+    if(await remove("items/"+id))await logit("Elemento quitado: "+nm);return;}
+  if(a==="do-del-person"){var pid=t.dataset.id,pn=personName(pid);closeLayer();
+    for(var j=0;j<S.items.length;j++){if(lvl(pid,S.items[j].id)!=="N")await remove("access/"+pid+"__"+S.items[j].id);}
+    if(await remove("people/"+pid))await logit("Persona quitada: "+pn);return;}
+  if(a==="cell"){popMenu(t);return;}
+  if(a==="setlvl"){closePop();await setLevel(t.dataset.p,t.dataset.i,t.dataset.l);return;}
+  if(a==="export-json"){download("control-fira-copia-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(store,null,1),"application/json");toast("Copia guardada en Descargas.");return;}
+  if(a==="refresh"){await pull();return;}
+  if(a==="ask-code"){askCode();return;}
+  if(a==="export-csv"){download("matriz-accesos-fira.csv","\ufeff"+matrixTSV().split("\n").map(function(l){return l.split("\t").map(function(c){return '"'+c.replace(/"/g,'""')+'"';}).join(";");}).join("\r\n"),"text/csv;charset=utf-8");return;}
+  if(a==="import"){document.getElementById("imp").click();return;}
+  if(a==="copy-matrix"){try{await navigator.clipboard.writeText(matrixTSV());toast("Matriz copiada. Pégala en Excel.");}catch(err){toast("No se ha podido copiar. Usa «Descargar matriz (Excel)».");}return;}
+});
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;S.tab=b.dataset.tab;if(S.tab==="items"&&(S.group==="noadmin"||S.group==="nolink"))S.group="all";closePop();render();if(S.tab==="log")resolveLogNames();});
+document.addEventListener("change",function(e){
+  if(e.target.id==="me"){S.uid=e.target.value||null;try{if(S.uid)localStorage.setItem(SK_ME,S.uid);else localStorage.removeItem(SK_ME);}catch(x){}render();}
+});
+document.addEventListener("input",function(e){
+  if(e.target.id==="q-items"){S.q=e.target.value;render();}
+  if(e.target.id==="q-people"||e.target.id==="q-pp"){S.pq=e.target.value;render();}
+});
+document.getElementById("imp").addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=async function(){
+    var o;
+    try{
+      o=JSON.parse(rd.result);
+      if(!(o&&typeof o==="object"&&Object.keys(o).every(function(k){return /^(people|items|access|log)\//.test(k);})))throw new Error("x");
+    }catch(err){toast("Ese archivo no es válido.");return;}
+    var keys=Object.keys(o),i=0,failed=false;
+    toast("Cargando "+keys.length+" registros…");
+    async function worker(){while(i<keys.length&&!failed){var k=keys[i++];if(!(await save(k,o[k])))failed=true;}}
+    await Promise.all([worker(),worker(),worker(),worker()]);
+    if(!failed)toast("Datos cargados.");
+  };
+  rd.readAsText(f);e.target.value="";
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closePop();closeLayer();}});
+document.addEventListener("submit",async function(e){
+  e.preventDefault();var f=e.target;
+  if(f.id==="f-code"){
+    var c=document.getElementById("c-code").value.trim();if(!c)return;
+    try{localStorage.setItem(SK_CODE,c);}catch(x){}
+    closeLayer();S.sync={state:"init",at:0};await pull();
+    if(S.sync.state==="code"){try{localStorage.removeItem(SK_CODE);}catch(x){}askCode();var sm=document.querySelector("#f-code small");if(sm){sm.textContent="Código incorrecto. Revísalo e inténtalo de nuevo.";sm.style.color="var(--danger)";}}
+    return;
+  }
+  if(f.id==="f-item"){
+    var id=f.dataset.id||uid("i"),isNew=!f.dataset.id,old=S.items.find(function(x){return x.id===id})||{};
+    var raw=document.getElementById("i-url").value.trim(),url=safeUrl(raw);
+    if(raw&&!url){toast("El enlace debe empezar por https://");return;}
+    var obj={name:document.getElementById("i-name").value.trim(),group:document.getElementById("i-group").value,kind:document.getElementById("i-kind").value,desc:document.getElementById("i-desc").value.trim(),url:url,owner:document.getElementById("i-owner").value,freq:document.getElementById("i-freq").value.trim(),where:document.getElementById("i-where").value.trim(),firaWho:document.getElementById("i-fira").value.trim(),order:isNew?(S.items.length?Math.max.apply(null,S.items.map(function(x){return x.order||0}))+1:1):(old.order||0)};
+    if(!obj.name)return;closeLayer();
+    if(await save("items/"+id,obj))await logit((isNew?"Elemento añadido: ":"Elemento editado: ")+obj.name);
+  }
+  if(f.id==="f-person"){
+    var pid=f.dataset.id||uid("p"),pNew=!f.dataset.id,po=S.people.find(function(x){return x.id===pid})||{};
+    var pobj={name:document.getElementById("p-name").value.trim(),role:document.getElementById("p-role").value.trim(),order:pNew?(S.people.length?Math.max.apply(null,S.people.map(function(x){return x.order||0}))+1:1):(po.order||0)};
+    if(!pobj.name)return;
+    var cl=pNew?document.getElementById("p-clone").value:"";closeLayer();
+    if(await save("people/"+pid,pobj)){
+      if(cl){for(var k=0;k<S.items.length;k++){var l=lvl(cl,S.items[k].id);if(l!=="N")await save("access/"+pid+"__"+S.items[k].id,{p:pid,i:S.items[k].id,l:l});}}
+      await logit((pNew?"Persona añadida: ":"Persona editada: ")+pobj.name+(cl?" (accesos copiados de "+personName(cl)+")":""));
+    }
+  }
+});
+render();
+boot();
+</script>
+</body>
+</html>
