@@ -150,7 +150,7 @@ details.card summary{cursor:pointer;font-weight:600}
 /* ====== CONFIGURACIÓN ======
    endpoint: URL del flujo de Power Automate (HTTP request). Vacío = modo prueba: los cambios solo se guardan en este navegador.
    importes: fichero de importes (solo se usa en modo prueba; con endpoint los importes llegan del flujo). */
-var CONFIG={endpoint:"",importes:"importes.json",asignaciones:"asignaciones.json",pollSeconds:45};
+var CONFIG={endpoint:"https://default3283f48758a341e88fce4b83155bc6.f8.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/93a2130b1ae74bf99eaaf443f9c275fc/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TiaNOjBUCcgIKRcy3iEEdTnvpwGqfAcf7Yks6lzxThg",importes:"importes.json",asignaciones:"asignaciones.json",pollSeconds:45};
 
 var $=function(s,r){return (r||document).querySelector(s)};
 var MESES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
