@@ -488,7 +488,7 @@ function loadStatic(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r
 function start(){
   var first=CONFIG.endpoint?transport({action:"load",key:lsGet("ev27_key")||""}).then(function(j){
       if(j._status===401){askKey();throw new Error("clave")}
-      if(!j.datos)throw new Error("El flujo no ha devuelto datos");return {datos:j.datos,asig:j.asig}})
+      if(!j.datos)throw new Error("El flujo no ha devuelto datos ("+j._status+" "+((j.error&&(j.error.code+" "+j.error.message))||"")+")");return {datos:j.datos,asig:j.asig}})
     :Promise.all([loadStatic(CONFIG.importes),transport({action:"load"}),loadStatic(CONFIG.asignaciones)]).then(function(r){return {datos:r[0],asig:r[1].asig||r[2]}});
   first.then(function(r){
     D=r.datos;A=normalize(r.asig);if(!A.people.length&&!A.rev){A.people=[{id:"p_anna",name:"Anna Ramon"},{id:"p_valentina",name:"Valentina"},{id:"p_fernando",name:"Fernando"},{id:"p_paola",name:"Paola"}]}
