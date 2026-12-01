@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PREMIUM · Equipo para Fira de Barcelona y CCIB</title>
+<style>
+:root{
+  --navy:#1f3864; --navy2:#2a4a80; --blue:#2e75b6; --blue-l:#ddebf7; --blue-xl:#eef4fb;
+  --green:#5b9a3b; --green-l:#e6f1de; --ink:#1c2a3f; --muted:#5d6b80; --line:#9db3cf;
+  --bg:#f3f6fb; --card:#fff; --shadow:0 1px 2px rgba(31,56,100,.08),0 6px 18px rgba(31,56,100,.08);
+  --a-cuenta:#5b9a3b; --a-pem:#2e75b6; --a-ventas:#1b8a8f; --a-diseno:#7a5aa6; --a-fin:#c27a1a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- cabecera ---------- */
+header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 28px 0}
+.top-in{max-width:1560px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600}
+h1{margin:4px 0 2px;font-size:30px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0 0 18px;opacity:.85;font-size:16px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.1);border:0;color:#fff;padding:12px 22px;border-radius:12px 12px 0 0;font-weight:600;font-size:17px;transition:background .2s}
+.tab:hover{background:rgba(255,255,255,.2)}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--navy)}
+main{max-width:1560px;margin:0 auto;padding:26px 28px 60px}
+.panel{display:none;animation:fade .35s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{margin:0 0 4px;font-size:24px;color:var(--navy)}
+.lead{margin:0 0 20px;color:var(--muted);max-width:900px}
+
+/* ---------- PREMIUM ---------- */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:22px 28px;margin-bottom:22px}
+.big{font-size:84px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.03em}
+.big small{display:block;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:6px}
+.hero p{margin:0 0 12px}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:14px;font-weight:700;color:#fff}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:flex .8s cubic-bezier(.2,.8,.2,1)}
+.bar .b1{background:var(--blue)} .bar .b2{background:var(--navy)} .bar .b3{background:#6a8fbf}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.seg{display:inline-flex;background:#e3eaf4;border-radius:12px;padding:4px;margin:2px 0 16px}
+.seg button{border:0;background:transparent;padding:9px 18px;border-radius:9px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 14px 16px;border-top:6px solid var(--blue)}
+.col-h{background:var(--blue);color:#fff;border-radius:10px;padding:12px 14px;text-align:center;margin-bottom:10px}
+.col-h b{display:block;font-size:14px;letter-spacing:.05em}
+.col-h span{font-size:26px;font-weight:800}
+.col-h span small{font-size:14px;font-weight:600;margin-left:4px;opacity:.9}
+.flex-note{font-size:13px;font-style:italic;color:var(--muted);text-align:center;margin:0 0 10px}
+.flex-note::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#f2a900;margin-right:6px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,169,0,.6)}70%{box-shadow:0 0 0 8px rgba(242,169,0,0)}100%{box-shadow:0 0 0 0 rgba(242,169,0,0)}}
+.sd{display:block;width:100%;text-align:center;background:var(--blue-l);border:0;border-radius:8px;padding:9px 40px 9px 10px;margin-bottom:7px;position:relative;color:var(--navy);font-size:15px;transition:opacity .3s,background .25s,transform .15s}
+.sd.ded{cursor:pointer}
+.sd.ded::after{content:"";position:absolute;right:0;top:0;bottom:0;width:30px;background:var(--green);border-radius:0 8px 8px 0;transition:width .3s}
+.sd:not(.ded){cursor:default}
+.dedmode .sd:not(.ded){opacity:.28}
+.dedmode .sd.ded{background:var(--green);color:#fff;font-weight:700}
+.dedmode .sd.ded::after{width:0}
+.sd.ded:hover{transform:translateY(-1px)}
+.sd .ppl{display:none}
+.sd-wrap{margin-bottom:7px}
+.sd-wrap .sd{margin-bottom:0}
+.chips{display:none;flex-wrap:wrap;gap:6px;padding:8px 4px 4px;justify-content:center}
+.sd-wrap.open .chips{display:flex}
+.sd-wrap.open .sd.ded::after{content:"▾";color:#fff;text-align:center;line-height:38px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--green);border-radius:20px;padding:3px 12px 3px 4px;font-size:14px;font-weight:600;color:var(--navy);transition:background .2s}
+.chip:hover{background:var(--green-l)}
+.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;flex:none}
+.hint-ded{font-size:14px;color:var(--muted);margin:2px 0 14px}
+.dir-h{margin:26px 0 10px;text-align:center;color:var(--navy);font-weight:700;font-size:15px;letter-spacing:.04em}
+.dir{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dir div{background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.dir b{display:block;font-size:18px}
+.dir span{font-size:14px;opacity:.85}
+.keyline{margin-top:16px;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.keyline i{width:16px;height:16px;border-radius:4px;background:var(--green);display:inline-block}
+
+/* ---------- ORGANIGRAMA ---------- */
+.tree-wrap{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:26px 14px 28px;overflow:hidden}
+.tree{width:max-content;margin:0 auto}
+.tree ul{display:flex;justify-content:center;padding-top:24px;position:relative;margin:0;padding-left:0}
+.tree li{list-style:none;position:relative;padding:24px 6px 0;display:flex;flex-direction:column;align-items:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:24px;border-top:2px solid var(--line)}
+.tree li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.tree li:only-child{padding-top:0}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:24px}
+.tree>ul{padding-top:0}
+.root{background:var(--navy);color:#fff;border-radius:12px;padding:12px 28px;text-align:center;box-shadow:var(--shadow)}
+.root b{display:block;font-size:19px;letter-spacing:.02em}
+.root span{font-size:14px;opacity:.85}
+.ah{background:var(--blue);color:#fff;border-radius:10px;padding:10px 16px;text-align:center;font-weight:700;font-size:14px;letter-spacing:.03em;min-width:150px;box-shadow:var(--shadow)}
+.pn{width:124px;background:var(--blue-l);border:2px solid transparent;border-radius:12px;padding:10px 8px 9px;text-align:center;box-shadow:0 1px 3px rgba(31,56,100,.12);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative}
+.pn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(31,56,100,.22);border-color:var(--navy)}
+.pn.sel{border-color:var(--navy);box-shadow:0 0 0 4px rgba(46,117,182,.3)}
+.pn .av{width:42px;height:42px;font-size:15px;margin-bottom:6px}
+.pn b{display:block;font-size:15px;color:var(--navy);line-height:1.15}
+.pn small{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.2}
+.pn.key{background:var(--green);color:#fff;width:150px}
+.pn.key b,.pn.key small{color:#fff}
+.pn.key .av{background:#fff!important;color:var(--green)}
+.pn.key:hover{border-color:var(--navy)}
+.pn .tapme{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#f2a900;opacity:.9;animation:pulse 2s infinite}
+.ph{width:124px;border:2px dashed #b6c2d3;border-radius:12px;padding:14px 8px;text-align:center;color:#8a97ab;font-size:13px;font-weight:600;background:#f7f9fc}
+.hl .pn:not(.hit){opacity:.35}
+.treehint{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--muted);font-size:15px}
+.treehint .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f2a900;margin-right:6px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.rule{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;border-left:6px solid var(--blue);font-size:15px}
+.rule b{color:var(--navy);display:block;margin-bottom:2px}
+.list-view{display:none}
+
+/* ---------- FICHA ---------- */
+#scrim{position:fixed;inset:0;background:rgba(15,28,50,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(470px,100%);background:#fff;z-index:50;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-12px 0 40px rgba(0,0,0,.2);display:flex;flex-direction:column}
+#drawer.on{transform:none}
+.d-top{padding:26px 26px 18px;color:#fff;position:relative}
+.d-top .av{width:64px;height:64px;font-size:22px;background:rgba(255,255,255,.22)!important;margin-bottom:10px}
+.d-top h3{margin:0;font-size:26px;line-height:1.15}
+.d-top p{margin:4px 0 0;opacity:.92}
+.tag{display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
+.x{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.2);border:0;border-radius:50%;width:38px;height:38px;color:#fff;font-size:20px}
+.x:hover{background:rgba(255,255,255,.35)}
+.d-body{padding:18px 26px 26px;overflow-y:auto;flex:1}
+.cr{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1.5px solid #dbe4f0;border-radius:12px;margin-bottom:9px}
+.cr svg{flex:none;color:var(--blue)}
+.cr .t{flex:1;min-width:0}
+.cr .t small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.cr .t a{font-weight:600;word-break:break-all;text-decoration:none;color:var(--navy)}
+.cr .t a:hover{text-decoration:underline}
+.cp{border:0;background:var(--blue-xl);color:var(--navy);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600}
+.cp:hover{background:var(--blue-l)}
+.note{background:#fff7e0;border-left:5px solid #f2a900;border-radius:8px;padding:11px 14px;margin:14px 0;font-size:15px}
+.d-body h4{margin:20px 0 8px;color:var(--navy);font-size:16px}
+.d-body ul{margin:0;padding-left:20px}
+.d-body li{margin-bottom:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;padding:12px 18px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff}
+.btn:hover{background:var(--navy2)}
+.btn.alt{background:var(--blue-xl);color:var(--navy)}
+.btn.alt:hover{background:var(--blue-l)}
+
+
+/* ---------- EVENTOS Y ASIGNACIÓN ---------- */
+.ev-top{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 16px}
+.ev-stat{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 18px;min-width:150px;border-left:6px solid var(--blue)}
+.ev-stat b{display:block;font-size:30px;color:var(--navy);line-height:1}
+.ev-stat span{font-size:14px;color:var(--muted)}
+.ev-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ev-tools .seg{margin:0}
+.ev-tools .search{flex:1;min-width:240px;max-width:420px}
+.ev-tools .search input{font-size:17px;padding:12px 16px 12px 46px}
+.ev-tools .search svg{left:15px}
+.ev-people{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;align-items:center}
+.ev-people .lbl{font-size:14px;color:var(--muted);margin-right:2px}
+.pchip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #cdd9ea;background:#fff;border-radius:22px;padding:4px 14px 4px 5px;font-size:15px;font-weight:600;color:var(--muted)}
+.pchip.plain{padding:7px 16px}
+.pchip:hover{border-color:var(--blue)}
+.pchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pchip small{font-weight:600;opacity:.8}
+.ev-month{margin:22px 0 10px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);display:flex;align-items:center;gap:12px}
+.ev-month::after{content:"";flex:1;height:2px;background:#dbe4f0;border-radius:2px}
+.ev-month span{font-weight:600;color:var(--muted);letter-spacing:0;text-transform:none;font-size:14px}
+.evgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ev{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;border-left:6px solid var(--blue)}
+.ev.mj{border-left-color:#7a5aa6}
+.ev.gv{border-left-color:var(--blue)}
+.ev-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ev-n{font-weight:700;color:var(--navy);font-size:17px;line-height:1.25}
+.ev-d{font-size:14px;color:var(--muted);margin-top:3px}
+.ev-d em{font-style:normal;background:#fff7e0;border-radius:6px;padding:1px 7px;margin-left:6px;font-size:12px;font-weight:600;color:#8a5a00}
+.ven{flex:none;font-size:12px;font-weight:700;letter-spacing:.04em;border-radius:20px;padding:3px 11px;color:#fff;background:var(--blue);white-space:nowrap}
+.ven.mj{background:#7a5aa6}
+.ev-as{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:11px;align-items:center}
+.ev-as .r{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.ev-as .chip{border-color:var(--green)}
+.ev-as .sec .chip{border-color:#b6c7de}
+.ev-as .none{font-size:14px;color:#8a97ab;font-style:italic}
+.ev-note{margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* ---------- DUDAS ---------- */
+.search{position:relative;max-width:760px}
+.search input{width:100%;padding:16px 18px 16px 52px;font:inherit;font-size:19px;border:2px solid #cdd9ea;border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(46,117,182,.2)}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.cat{border:1.5px solid #cdd9ea;background:#fff;border-radius:22px;padding:7px 16px;font-size:15px;font-weight:600;color:var(--muted)}
+.cat:hover{border-color:var(--blue)}
+.cat[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pf{display:none;align-items:center;gap:8px;background:var(--green-l);border-radius:20px;padding:6px 8px 6px 14px;font-weight:600;color:var(--navy);margin:6px 0 4px}
+.pf.on{display:inline-flex}
+.pf button{border:0;background:#fff;border-radius:50%;width:24px;height:24px;line-height:1}
+.count{color:var(--muted);font-size:14px;margin:8px 0 12px}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
+.dq{background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border-left:6px solid var(--blue);transition:box-shadow .2s}
+.dq.open{box-shadow:0 10px 28px rgba(31,56,100,.18)}
+.dq>button{display:flex;width:100%;align-items:center;gap:12px;border:0;background:transparent;text-align:left;padding:15px 16px}
+.dq .qt{flex:1;font-weight:700;color:var(--navy);font-size:17px;line-height:1.25}
+.dq .qt small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:3px}
+.dq .arr{transition:transform .25s;color:var(--muted)}
+.dq.open .arr{transform:rotate(180deg)}
+.ans{display:none;padding:0 16px 16px}
+.dq.open .ans{display:block;animation:fade .25s}
+.ans h5{margin:4px 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.who{display:flex;align-items:center;gap:12px;background:var(--blue-xl);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.who .av{width:40px;height:40px;font-size:14px}
+.who .wt{flex:1;min-width:0;line-height:1.2}
+.who .wt b{display:block;color:var(--navy)}
+.who .wt small{color:var(--muted);font-size:13px}
+.who .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ic{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fff;border:1.5px solid #cdd9ea;color:var(--navy);text-decoration:none}
+.ic:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.who.first{background:var(--green-l)}
+.also{font-size:14px;color:var(--muted);margin:10px 0 6px}
+.mini{display:flex;flex-wrap:wrap;gap:6px}
+.mini .chip{border-color:#b6c7de}
+.esc{margin-top:10px;font-size:14px;color:var(--ink);background:#fff7e0;border-radius:8px;padding:8px 12px}
+.empty{grid-column:1/-1;text-align:center;padding:36px;background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
+.fallback{margin-top:20px;background:var(--navy);color:#fff;border-radius:16px;padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.fallback b{font-size:18px}
+.fallback span{opacity:.85}
+.fallback .btn{background:#fff;color:var(--navy)}
+
+footer{max-width:1560px;margin:0 auto;padding:0 28px 30px;color:var(--muted);font-size:13px}
+
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:24px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1000px){
+  .tree-wrap{display:none}
+  .list-view{display:block}
+  .lv-area{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+  .lv-area>b{display:block;background:var(--blue);color:#fff;padding:10px 16px;font-size:15px}
+  .lv-area .pn{width:calc(100% - 16px);display:flex;align-items:center;gap:12px;text-align:left;margin:8px;border-radius:10px}
+  .lv-area .pn .av{margin:0}
+  .lv-area .pn.key{width:calc(100% - 16px)}
+  .rules,.cols,.dir,.dgrid,.evgrid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;text-align:center}
+}
+@media (max-width:600px){
+  header.top{padding:16px 16px 0} main{padding:18px 14px 50px}
+  h1{font-size:23px} .big{font-size:64px} .tab{padding:10px 14px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="eyebrow">Anexo 1 · Guía del gestor comercial</div>
+    <h1>Equipo PREMIUM para Fira de Barcelona y CCIB</h1>
+    <p class="sub">Quiénes somos, a quién acudir y cómo contactar con cada persona.</p>
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab" role="tab" id="t-premium" data-tab="premium" aria-selected="true" aria-controls="p-premium">PREMIUM</button>
+      <button class="tab" role="tab" id="t-equipo" data-tab="equipo" aria-selected="false" aria-controls="p-equipo">Equipo y contactos</button>
+      <button class="tab" role="tab" id="t-dudas" data-tab="dudas" aria-selected="false" aria-controls="p-dudas">¿Tienes una duda?</button>
+      <button class="tab" role="tab" id="t-eventos" data-tab="eventos" aria-selected="false" aria-controls="p-eventos">Eventos y asignación</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== PESTAÑA 1: PREMIUM ===== -->
+  <section class="panel on" id="p-premium" role="tabpanel" aria-labelledby="t-premium">
+    <div class="hero">
+      <div class="big"><span id="count95">95</span><small>personas</small></div>
+      <div>
+        <p><b>El equipo de Fira y CCIB es la parte visible de PREMIUM.</b> Detrás hay una estructura de 95 personas, sin contar a la dirección, organizadas en tres departamentos. La plantilla de Operaciones es flexible y se amplía en los picos de actividad.</p>
+        <div class="bar" aria-label="Reparto de personas por departamento">
+          <div class="b1" style="flex:19">Comercial y marketing · 19</div>
+          <div class="b2" style="flex:71">Operaciones · 71</div>
+          <div class="b3" style="flex:5">5</div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--blue)"></i>Comercial y marketing</span>
+          <span><i style="background:var(--navy)"></i>Operaciones</span>
+          <span><i style="background:#6a8fbf"></i>Administración y finanzas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="seg" role="group" aria-label="Vista del esquema">
+      <button type="button" id="m-all" aria-pressed="true">Todo el equipo que respalda</button>
+      <button type="button" id="m-ded" aria-pressed="false">Solo el equipo dedicado a Fira y CCIB</button>
+    </div>
+    <p class="hint-ded">Pulsa en una parte en verde para ver qué personas la forman y abrir su ficha de contacto.</p>
+
+    <div class="cols" id="cols"></div>
+
+    <div class="keyline"><i></i> Parte de cada subdepartamento dedicada a Fira de Barcelona y CCIB (Anexo 1)</div>
+  </section>
+
+  <!-- ===== PESTAÑA 2: EQUIPO ===== -->
+  <section class="panel" id="p-equipo" role="tabpanel" aria-labelledby="t-equipo">
+    <h2>Equipo especializado de servicio</h2>
+    <p class="lead">Una gestión principal de cuenta y cuatro áreas especializadas. Pulsa en cualquier persona para ver sus datos de contacto y en qué puede ayudarte.</p>
+    <div class="treehint"><span><span class="dot"></span>Pulsa en una persona</span></div>
+    <div class="tree-wrap"><div class="tree" id="tree"></div></div>
+    <div class="list-view" id="listview"></div>
+    <div class="rules">
+      <div class="rule"><b>Cada evento, una persona responsable</b>Tiene un Project &amp; Event Manager asignado (Paola, Valentina, Anna o Fernando) como interlocutor diario, identificado antes de iniciar la fase operativa.</div>
+      <div class="rule"><b>Varias áreas implicadas</b>Nacho coordina la respuesta y Anna coordina la ejecución operativa.</div>
+      <div class="rule"><b>Acreditaciones y pases</b>Se tramitan con Anabel Peña a través del buzón acreditaciones@premiumdelevent.com.</div>
+    </div>
+  </section>
+
+  <!-- ===== PESTAÑA 3: DUDAS ===== -->
+  <section class="panel" id="p-dudas" role="tabpanel" aria-labelledby="t-dudas">
+    <h2>¿Tienes una duda? Te decimos con quién hablar</h2>
+    <p class="lead">Escribe lo que necesitas o elige un tema. Verás la persona indicada con su contacto.</p>
+    <div class="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <label class="sr" for="q">Buscar una duda</label>
+      <input id="q" type="search" placeholder="Prueba con: factura, acreditación, montaje, sala, pedido…" autocomplete="off">
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="Temas"></div>
+    <div class="pf" id="pf"><span id="pf-t"></span><button type="button" id="pf-x" aria-label="Quitar filtro">✕</button></div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="dgrid" id="dgrid"></div>
+    <div class="fallback">
+      <div><b>¿No encuentras tu duda?</b><br><span>Nacho Pinilla, gestor principal, tiene la visión global de la cuenta de Fira de Barcelona y CCIB.</span></div>
+      <button class="btn" type="button" data-person="nacho">Ver contacto de Nacho</button>
+    </div>
+  </section>
+
+  <!-- ===== PESTAÑA 4: EVENTOS Y ASIGNACIÓN ===== -->
+  <section class="panel" id="p-eventos" role="tabpanel" aria-labelledby="t-eventos">
+    <h2>Eventos 2027 en Fira Gran Via y Fira Montjuïc</h2>
+    <p class="lead">Quién lleva cada evento en PREMIUM: el Project &amp; Event Manager principal es tu interlocutor diario y los secundarios le dan apoyo. Pulsa en una persona para ver su ficha de contacto.</p>
+    <div class="ev-top" id="ev-stats"></div>
+    <div class="ev-tools">
+      <div class="seg" role="group" aria-label="Recinto">
+        <button type="button" data-ven="all" aria-pressed="true">Todos</button>
+        <button type="button" data-ven="GV" aria-pressed="false">Fira Gran Via</button>
+        <button type="button" data-ven="MJ" aria-pressed="false">Fira Montjuïc</button>
+      </div>
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr" for="evq">Buscar un evento</label>
+        <input id="evq" type="search" placeholder="Buscar evento…" autocomplete="off">
+      </div>
+    </div>
+    <div class="ev-people" id="ev-people" role="group" aria-label="Filtrar por persona"></div>
+    <div class="count" id="ev-count" aria-live="polite"></div>
+    <div id="ev-list"></div>
+    <p class="ev-note" id="ev-note"></p>
+  </section>
+</main>
+
+<footer>Versión 1.0 · Actualizado el 22/11/2026 · Próxima revisión: 31/01/2027 o ante cualquier cambio organizativo. Los nombres, funciones, teléfonos y correos se mantienen únicamente en el Anexo 1.</footer>
+
+<div id="scrim"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-name" aria-hidden="true"></aside>
+<div id="toast" role="status"></div>
+
+<script>
+/* =====================================================
+   DATOS (Anexo 1 · v1.0 · 22/11/2026)
+   Para actualizar la página basta con editar este bloque.
+   ===================================================== */
+const TEL = '+34 932 233 175';
+const AREAS = {
+  cuenta:{name:'Gestión de cuenta',color:'#5b9a3b'},
+  pem:{name:'Project & Event Management',color:'#2e75b6'},
+  ventas:{name:'Administración de Ventas',color:'#1b8a8f'},
+  diseno:{name:'Diseño',color:'#7a5aa6'},
+  fin:{name:'Finanzas y Administración',color:'#c27a1a'}
+};
+const EVENTO_FNS = [
+  'Gestión integral de los eventos asignados, desde la preparación hasta el cierre.',
+  'Coordinación operativa, montaje, seguimiento en recinto, cambios, incidencias y desmontaje.',
+  'Interlocución diaria con el responsable del evento de Fira de Barcelona o CCIB.',
+  'Coordinación con Administración de Ventas, Almacén, Transporte y equipos de montaje.',
+  'Control de plazos, documentación operativa y debrief posterior al evento.',
+  'Movimientos de mobiliario y cambios de configuración de salas.',
+  'Validación de cantidades, tiempos, accesos y necesidades de personal.',
+  'Preparación y coordinación de presupuestos de movimientos.',
+  'Organización de montaje, desmontaje, entregas, retiradas y ajustes en sala.',
+  'Seguimiento de incidencias operativas relacionadas con movimientos y salas.'
+];
+const P = {
+  nacho:{n:'Nacho Pinilla',ini:'NP',area:'cuenta',short:'Key Account Manager · Grandes Cuentas',
+    title:'Key Account Manager · Gestor principal de Fira de Barcelona y CCIB',
+    mail:'nacho.pinilla@premiumdelevent.com',mob:'+34 631 192 773',tel:TEL,
+    nota:'El gestor principal coordina la cuenta, pero no sustituye al Project & Event Manager asignado a cada evento.',
+    fns:['Relación global, seguimiento y coordinación de las cuentas Fira de Barcelona y CCIB.',
+      'Contratos, tarifas, catálogos, condiciones comerciales y nuevas oportunidades.',
+      'Coordinación entre Administración de Ventas, Project & Event Management, Diseño, Finanzas y Operaciones.',
+      'Escalado de asuntos que no se resuelvan mediante el circuito habitual.',
+      'Visión consolidada de proyectos, pendientes, riesgos y próximos eventos.']},
+  anna:{n:'Anna Ramon',ini:'AR',area:'pem',short:'Responsable del departamento',
+    title:'Responsable de Project & Event Management · Fira de Barcelona y CCIB',
+    mail:'anna.ramon@premiumdelevent.com',mob:'+34 633 229 450',tel:TEL,
+    fns:['Coordinación y priorización del equipo de Project & Event Managers.',
+      'Asignación de responsables por evento y supervisión de cargas de trabajo.',
+      'Planificación, seguimiento y escalado operativo de proyectos y eventos.',
+      'Coordinación de criterios, métodos de trabajo y calidad de ejecución.',
+      'Resolución de bloqueos que afecten a varios eventos o requieran reorganización de recursos.',
+      'También puede asumir la gestión integral de eventos asignados, como Project & Event Manager.']},
+  paola:{n:'Paola Bailey',ini:'PB',area:'pem',short:'Project & Event Manager',
+    title:'Project & Event Manager · Propuesta de espacios e interiorismo · Fira de Barcelona y CCIB',
+    mail:'paola.bailey@premiumdelevent.com',mob:'+34 647 398 300',tel:TEL,
+    nota:'Paola desempeña la misma función integral de Project & Event Manager que Valentina y mantiene además la especialización en espacios e interiorismo.',
+    fns:[...EVENTO_FNS,'Propuestas de interiorismo, selección de producto, ambientes, acabados y coherencia estética.','Preparación y revisión de planos, necesidades de producto y documentación del proyecto.']},
+  valentina:{n:'Valentina Atozqui',ini:'VA',area:'pem',short:'Project & Event Manager',
+    title:'Project & Event Manager · Fira de Barcelona y CCIB',
+    mail:'valentina.atozqui@premiumdelevent.com',mob:'+34 625 687 447',
+    fns:EVENTO_FNS},
+  fernando:{n:'Fernando Pazmiño',ini:'FP',area:'pem',short:'Event Manager · Salas y movimientos',
+    title:'Event Manager · Salas y movimientos · Fira de Barcelona y CCIB',
+    mail:'fernando.pazmino@premiumdelevent.com',mob:'+34 682 565 207',tel:TEL,
+    fns:EVENTO_FNS},
+  vanesa:{n:'Vanesa Valentín',ini:'VV',area:'ventas',short:'Resp. Grandes Cuentas',
+    title:'Administración de Ventas · Responsable de grandes cuentas Fira de Barcelona y CCIB',
+    mail:'vanesa.valentin@premiumdelevent.com',tel:TEL,
+    fns:['Gestión administrativa de pedidos y presupuestos.',
+      'PxQ de alquiler de mobiliario, registro y seguimiento en ERP.',
+      'Aplicación y control de tarifas, referencias y condiciones administrativas.',
+      'Órdenes de compra, reservas, documentación y seguimiento de estados.',
+      'Facturación, abonos y coordinación administrativa de incidencias.',
+      'Coordinación con Nacho, Project & Event Management y el resto de Administración de Ventas.']},
+  sandra:{n:'Sandra Gil',ini:'SG',area:'ventas',short:'Soporte e incidencias',
+    title:'Administración de Ventas · Soporte e incidencias Fira de Barcelona y CCIB',
+    mail:'sandra.gil@premiumdelevent.com',tel:TEL,
+    fns:['Soporte administrativo a Vanesa para Fira de Barcelona y CCIB.',
+      'Canal y seguimiento de incidencias administrativas y de servicio.',
+      'Consultas sobre pedidos, fechas, documentación y estado de tramitación.',
+      'Actualización de información y coordinación con los responsables internos.',
+      'Apoyo en PxQ, ERP, facturación y abonos según la distribución interna de carga.']},
+  greter:{n:'Greter Moreno',ini:'GM',area:'diseno',short:'Responsable de Diseño',
+    title:'Responsable de Diseño · Fira de Barcelona y CCIB',
+    mail:'greter.moreno@premiumdelevent.com',tel:TEL,
+    fns:['Coordinación y priorización de las necesidades de diseño.',
+      'Asignación y supervisión de trabajos dentro del departamento de Diseño.',
+      'Criterio gráfico, técnico y visual de las propuestas.',
+      'Coordinación con el gestor principal y el Project & Event Manager asignado.',
+      'Resolución de necesidades que requieran validación o escalado del departamento.']},
+  queralt:{n:'Queralt Geis',ini:'QG',area:'diseno',short:'Diseño',
+    title:'Diseño · Fira de Barcelona y CCIB',
+    mail:'queralt.geis@premiumdelevent.com',tel:TEL,
+    fns:['Desarrollo de propuestas y documentación gráfica.',
+      'Preparación y actualización de materiales visuales y técnicos del proyecto.',
+      'Soporte al Project & Event Manager en presentaciones, implantaciones y documentación.',
+      'Adaptaciones y revisiones conforme a las indicaciones del responsable del proyecto y de Diseño.']},
+  pilar:{n:'Pilar Romero',ini:'PR',area:'fin',short:'Responsable de Finanzas y Administración',
+    title:'Responsable de Finanzas y Administración · Fira de Barcelona y CCIB',
+    mail:'pilar.romero@premiumdelevent.com',mob:'+34 669 077 444',tel:TEL,
+    fns:['Control financiero y contable de las cuentas Fira de Barcelona y CCIB.',
+      'Seguimiento de facturas emitidas, vencimientos, cobros y conciliación de pagos.',
+      'Reclamación y seguimiento de facturas pendientes, incluidas las que disponen de número de pedido.',
+      'Revisión y aprobación interna de solicitudes de abono y refacturación.',
+      'Control de comisiones, rappels y otros ajustes económicos vinculados a los contratos.',
+      'Coordinación con Administración de Ventas y el gestor principal ante incidencias financieras.']},
+  anabel:{n:'Anabel Peña',ini:'AP',area:'fin',short:'Soporte de Finanzas y Acreditaciones',
+    title:'Soporte de Finanzas y Acreditaciones · Fira de Barcelona y CCIB',
+    mail:'anabel.pena@premiumdelevent.com',mob:'+34 669 077 444',tel:TEL,
+    canal:{label:'Buzón de acreditaciones',mail:'acreditaciones@premiumdelevent.com'},
+    nota:'Canal operativo de acreditaciones: acreditaciones@premiumdelevent.com.',
+    fns:['Soporte de facturación y contabilidad para Fira de Barcelona y CCIB.',
+      'Tramitación de facturas, abonos, refacturaciones y correcciones de datos fiscales.',
+      'Registro y archivo de órdenes de compra y documentación económica.',
+      'Primer seguimiento de vencimientos y reclamaciones de cobro, con escalado a Pilar.',
+      'Gestión de acreditaciones, pases de colaborador y contractor pass del personal de PREMIUM.',
+      'Recopilación de datos y coordinación con PRL, Seguridad y Acreditaciones de los recintos.',
+      'Seguimiento de la emisión, validación y recogida de pases y accesos.']}
+};
+const PM = ['paola','valentina','anna','fernando'];
+
+/* Eventos 2027 en Fira (Gran Via / Montjuïc) y su asignación.
+   v: GV = Fira Gran Via · MJ = Fira Montjuïc
+   d: 'real' = fechas confirmadas · 'prov' = fechas provisionales (edición anterior) · 'mes' = solo mes
+   p = Project & Event Manager principal · s = secundarios (ids de P). Solo se publican eventos ya asignados. */
+let EV_FECHA = '01/12/2026';
+/* Datos en vivo: la página intenta leer fira_eventos.json (misma carpeta) en cada visita.
+   Si no puede (sin conexión, archivo abierto en local…), muestra los datos incluidos aquí. */
+const EV_URL = 'fira_eventos.json';
+const EV = [
+ {n:'ICE Barcelona',a:'2027-01-18',b:'2027-01-20',v:'GV',d:'real',p:'paola',s:['fernando']},
+ {n:'iGB Affiliate Barcelona',a:'2027-01-19',b:'2027-01-20',v:'GV',d:'real',p:'paola',s:['fernando']},
+ {n:'ISE (Integrated Systems Europe)',a:'2027-02-02',b:'2027-02-05',v:'GV',d:'real',p:'fernando',s:['valentina']},
+ {n:'MWC Barcelona + 4YFN',a:'2027-03-01',b:'2027-03-04',v:'GV',d:'real',p:'valentina',s:['fernando','paola']},
+ {n:'Seafood Expo Global / Processing',a:'2027-04-20',b:'2027-04-22',v:'GV',d:'real',p:'valentina',s:['paola']}
+];
+const VEN = {GV:'Fira Gran Via',MJ:'Fira Montjuïc'};
+
+
+/* Esquema de la empresa (pestaña PREMIUM). ded = personas dedicadas a Fira y CCIB */
+const DEPTS = [
+  {n:'COMERCIAL Y MARKETING',c:19,subs:[
+    {n:'Comercial internacional'},
+    {n:'Comercial nacional',ded:['nacho']},
+    {n:'Project Management',ded:['anna','paola','fernando','valentina']},
+    {n:'Administración de ventas',ded:['vanesa','sandra']},
+    {n:'Diseño',ded:['greter','queralt']},
+    {n:'Product Manager'}]},
+  {n:'OPERACIONES',c:71,flex:'plantilla flexible, se amplía en los picos de actividad',subs:[
+    {n:'Compras'},{n:'Stock'},{n:'Planificación'},
+    {n:'Event Managers',ded:['anna','paola','fernando','valentina']},
+    {n:'Gestión de almacenes'},{n:'Operativa onsite'},{n:'Transportes'}]},
+  {n:'ADMINISTRACIÓN Y FINANZAS',c:5,subs:[
+    {n:'RRHH'},
+    {n:'Administración y finanzas',ded:['pilar','anabel']}]}
+];
+
+/* Dudas → persona indicada. who = primera opción · also = también pueden ayudarte · esc = escalado */
+const CATS = {cuenta:'Cuenta y contratos',evento:'Evento y recinto',salas:'Salas y movimientos',diseno:'Diseño',pedidos:'Pedidos y facturación',cobros:'Cobros y cuentas',acred:'Acreditaciones'};
+const Q = [
+ {c:'cuenta',q:'No sé a quién dirigirme',h:'Empieza por el gestor principal',k:'duda general empezar quien contacto',who:['nacho'],note:'Nacho tiene la visión global de la cuenta de Fira de Barcelona y CCIB.'},
+ {c:'cuenta',q:'Contratos, tarifas, catálogos o condiciones comerciales',h:'Relación comercial con Fira y CCIB',k:'contrato tarifa catalogo condiciones precio',who:['nacho']},
+ {c:'cuenta',q:'Quiero plantear una nueva oportunidad o necesidad',h:'Nuevos proyectos o servicios',k:'oportunidad nuevo proyecto servicio propuesta',who:['nacho']},
+ {c:'cuenta',q:'Un asunto no se ha resuelto por el circuito habitual',h:'Escalado',k:'escalar escalado problema queja urgente',who:['nacho'],note:'Escalado de asuntos que no se resuelven por el circuito habitual.'},
+ {c:'cuenta',q:'Mi petición afecta a varias áreas',h:'Coordinación entre departamentos',k:'varias areas coordinacion transversal',who:['nacho','anna'],note:'Nacho coordina la respuesta y Anna coordina la ejecución operativa.'},
+ {c:'cuenta',q:'Quiero una visión de próximos eventos, pendientes y riesgos',h:'Visión consolidada de la cuenta',k:'proximos eventos pendientes riesgos resumen estado',who:['nacho']},
+
+ {c:'evento',q:'¿Quién es mi persona de contacto para mi evento?',h:'Interlocutor diario',k:'responsable evento asignado pm project manager contacto',who:PM,whoLabel:'Project & Event Manager asignado a tu evento',note:'Cada evento tiene un responsable identificado antes de iniciar la fase operativa. Anna asigna los responsables por evento.',esc:{p:'anna',t:'Si no sabes quién lleva tu evento, pregunta a Anna.'}},
+ {c:'evento',q:'Tengo una incidencia en el recinto durante el montaje',h:'Montaje, seguimiento en recinto, cambios y desmontaje',k:'incidencia montaje desmontaje recinto problema ejecucion cambios',who:PM,whoLabel:'Project & Event Manager asignado a tu evento',esc:{p:'anna',t:'Si hay un bloqueo operativo, escala a Anna.'}},
+ {c:'evento',q:'Necesito conocer plazos, documentación operativa o el debrief',h:'Seguimiento del evento',k:'plazos documentacion operativa debrief cierre seguimiento',who:PM,whoLabel:'Project & Event Manager asignado a tu evento'},
+ {c:'evento',q:'Hay un bloqueo que afecta a varios eventos',h:'Escalado operativo',k:'bloqueo varios eventos recursos prioridad escalado operativo',who:['anna']},
+ {c:'evento',q:'Quiero saber o cambiar quién lleva mi evento',h:'Asignación de responsables',k:'asignacion responsable cambiar reasignar carga trabajo',who:['anna']},
+
+ {c:'salas',q:'Necesito mover mobiliario o cambiar la configuración de una sala',h:'Movimientos y cambios de configuración',k:'movimiento mover mobiliario configuracion sala cambio',who:['fernando'],also:['paola','valentina','anna'],alsoT:'En tu evento asignado también lo gestiona su Project & Event Manager'},
+ {c:'salas',q:'Necesito un presupuesto de movimientos',h:'Presupuestos de movimientos de mobiliario',k:'presupuesto movimientos mobiliario coste',who:['fernando'],also:['paola','valentina','anna'],alsoT:'En tu evento asignado también lo prepara su Project & Event Manager'},
+ {c:'salas',q:'Quiero una propuesta de espacios o interiorismo',h:'Ambientes, producto, acabados y planos',k:'espacios interiorismo ambiente propuesta decoracion producto acabados planos',who:['paola'],also:['greter'],alsoT:'Con el apoyo del departamento de Diseño cuando es necesario'},
+
+ {c:'diseno',q:'Necesito validar una propuesta de diseño',h:'Criterio gráfico, técnico y visual',k:'validar validacion diseno propuesta aprobar criterio',who:['greter']},
+ {c:'diseno',q:'Necesito planos, documentación gráfica o materiales visuales',h:'Desarrollo de documentación del proyecto',k:'planos documentacion grafica materiales visuales presentacion implantacion',who:['queralt'],also:['greter'],alsoT:'Validación o escalado del departamento'},
+
+ {c:'pedidos',q:'Quiero hacer o revisar un pedido o presupuesto (PxQ)',h:'Pedidos, presupuestos y ERP',k:'pedido presupuesto pxq erp alquiler mobiliario reserva',who:['vanesa'],also:['sandra'],alsoT:'Soporte administrativo'},
+ {c:'pedidos',q:'Quiero saber el estado de mi pedido o su documentación',h:'Estado de tramitación y fechas',k:'estado pedido fechas documentacion tramitacion seguimiento',who:['sandra'],also:['vanesa'],alsoT:'Responsable de grandes cuentas'},
+ {c:'pedidos',q:'Tengo una duda sobre las tarifas aplicadas o una orden de compra',h:'Aplicación de tarifas y órdenes de compra',k:'tarifa referencia orden compra condiciones administrativas',who:['vanesa'],note:'Para tarifas de contrato y catálogos, consulta con Nacho.'},
+ {c:'pedidos',q:'Tengo una incidencia administrativa o de servicio',h:'Canal de incidencias',k:'incidencia administrativa servicio reclamacion problema',who:['sandra']},
+ {c:'pedidos',q:'Necesito una factura o un abono de un pedido',h:'Facturación y abonos',k:'factura abono facturacion rectificativa',who:['vanesa'],also:['sandra'],alsoT:'Apoyo según la carga interna',esc:{p:'pilar',t:'Pilar revisa y aprueba internamente las solicitudes de abono y refacturación.'}},
+
+ {c:'cobros',q:'Una factura está pendiente o vencida',h:'Cobros, vencimientos y conciliación de pagos',k:'factura pendiente vencida cobro pago conciliacion reclamacion vencimiento',who:['pilar'],also:['anabel'],alsoT:'Primer seguimiento de vencimientos'},
+ {c:'cobros',q:'Quiero corregir datos fiscales, refacturar o enviar documentación económica',h:'Facturación, refacturación y registro',k:'datos fiscales refacturacion refacturar documentacion economica correccion factura',who:['anabel'],esc:{p:'pilar',t:'Las solicitudes de abono y refacturación las aprueba Pilar.'}},
+ {c:'cobros',q:'Tengo una duda sobre comisiones o rappels',h:'Ajustes económicos vinculados a los contratos',k:'comision rappel ajuste economico contrato',who:['pilar']},
+
+ {c:'acred',q:'Necesito acreditaciones, pases de colaborador o contractor pass',h:'Pases y acreditaciones del personal de PREMIUM',k:'acreditacion pase colaborador contractor pass acceso',who:['anabel'],canal:true},
+ {c:'acred',q:'Necesito coordinar accesos, PRL o seguridad en el recinto',h:'Coordinación con PRL, Seguridad y Acreditaciones de los recintos',k:'acceso accesos prl seguridad recinto personal emision recogida pases',who:['anabel'],canal:true}
+];
+
+/* =====================================================
+   UTILIDADES
+   ===================================================== */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const col = id => AREAS[P[id].area].color;
+const avatar = (id,extra='') => `<span class="av" style="background:${col(id)}" ${extra}>${P[id].ini}</span>`;
+const telHref = n => 'tel:'+n.replace(/\s/g,'');
+const IC = {
+  mail:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  phone:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+  mobile:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+  chev:'<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+};
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+function copy(text){
+  const done=()=>toast('Copiado: '+text);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else fallback();
+  function fallback(){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('No se pudo copiar')}a.remove()}
+}
+
+/* =====================================================
+   FICHA DE PERSONA
+   ===================================================== */
+let lastFocus=null, currentPerson=null;
+function contactRow(icon,label,value,href){
+  return `<div class="cr">${icon}<div class="t"><small>${label}</small><a href="${href}">${value}</a></div><button class="cp" type="button" data-copy="${value}">Copiar</button></div>`;
+}
+function openPerson(id){
+  const p=P[id]; if(!p) return;
+  currentPerson=id; lastFocus=document.activeElement;
+  const a=AREAS[p.area];
+  let rows='';
+  if(p.mail) rows+=contactRow(IC.mail,'Correo',p.mail,'mailto:'+p.mail);
+  if(p.canal) rows+=contactRow(IC.mail,p.canal.label,p.canal.mail,'mailto:'+p.canal.mail);
+  if(p.mob) rows+=contactRow(IC.mobile,'Móvil',p.mob,telHref(p.mob));
+  if(p.tel) rows+=contactRow(IC.phone,'Teléfono',p.tel,telHref(p.tel));
+  const nQ = Q.filter(x=>x.who.includes(id)||(x.also||[]).includes(id)).length;
+  $('#drawer').innerHTML=`
+    <div class="d-top" style="background:linear-gradient(135deg,${a.color},#1f3864 140%)">
+      <button class="x" type="button" id="d-x" aria-label="Cerrar">✕</button>
+      <span class="av" style="background:rgba(255,255,255,.22)">${p.ini}</span>
+      <h3 id="d-name">${p.n}</h3>
+      <p>${p.title}</p>
+      <span class="tag">${a.name}</span>
+    </div>
+    <div class="d-body">
+      ${rows}
+      ${p.nota?`<div class="note">${p.nota}</div>`:''}
+      <h4>Puede dar respuesta a</h4>
+      <ul>${p.fns.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <div class="btns">
+        ${p.mail?`<a class="btn" href="mailto:${p.mail}">${IC.mail} Escribir correo</a>`:''}
+        ${nQ?`<button class="btn alt" type="button" id="d-q">Ver dudas que resuelve (${nQ})</button>`:''}
+      </div>
+    </div>`;
+  $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); $('#scrim').classList.add('on');
+  $$('.pn').forEach(n=>n.classList.toggle('sel',n.dataset.person===id));
+  setTimeout(()=>$('#d-x').focus(),50);
+}
+function closePerson(){
+  $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); $('#scrim').classList.remove('on');
+  $$('.pn.sel').forEach(n=>n.classList.remove('sel'));
+  if(lastFocus&&lastFocus.focus) lastFocus.focus();
+}
+document.addEventListener('click',e=>{
+  const cp=e.target.closest('[data-copy]'); if(cp){copy(cp.dataset.copy);return}
+  if(e.target.id==='d-x'||e.target.id==='scrim'){closePerson();return}
+  if(e.target.id==='d-q'){const id=currentPerson;lastFocus=null;closePerson();personFilter=id;showTab('dudas');renderQ();return}
+  const pp=e.target.closest('[data-person]'); if(pp){openPerson(pp.dataset.person)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('on'))closePerson()});
+
+/* =====================================================
+   PESTAÑAS
+   ===================================================== */
+let counted=false;
+function showTab(name){
+  if(!['premium','equipo','dudas','eventos'].includes(name)) name='premium';
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===name));
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
+  if(location.hash!=='#'+name) history.replaceState(null,'','#'+name);
+  if(name==='premium') countUp();
+  if(name==='equipo') requestAnimationFrame(fitTree);
+  window.scrollTo({top:0});
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+
+function countUp(){
+  const el=$('#count95'); if(counted) return; counted=true;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=95;return}
+  const t0=performance.now(), D=1100;
+  (function f(t){const k=Math.min((t-t0)/D,1), e=1-Math.pow(1-k,3);el.textContent=Math.round(95*e);if(k<1)requestAnimationFrame(f)})(t0);
+}
+
+/* =====================================================
+   PESTAÑA PREMIUM
+   ===================================================== */
+function renderCols(){
+  $('#cols').innerHTML=DEPTS.map(d=>`
+    <div class="col">
+      <div class="col-h"><b>${d.n}</b><span>${d.c}<small>personas</small></span></div>
+      ${d.flex?`<p class="flex-note">${d.flex}</p>`:'<p class="flex-note" style="visibility:hidden">·</p>'}
+      ${d.subs.map(s=>s.ded?`
+        <div class="sd-wrap">
+          <button class="sd ded" type="button" aria-expanded="false">${s.n}</button>
+          <div class="chips">${s.ded.map(id=>`<button type="button" class="chip" data-person="${id}">${avatar(id)}${P[id].n}</button>`).join('')}</div>
+        </div>`:`<div class="sd-wrap"><div class="sd">${s.n}</div></div>`).join('')}
+    </div>`).join('');
+  $$('.sd.ded').forEach(b=>b.addEventListener('click',()=>{
+    const w=b.parentElement, open=!w.classList.contains('open');
+    w.classList.toggle('open',open); b.setAttribute('aria-expanded',open);
+  }));
+}
+function setMode(ded){
+  $('#cols').classList.toggle('dedmode',ded);
+  $('#m-ded').setAttribute('aria-pressed',ded); $('#m-all').setAttribute('aria-pressed',!ded);
+  if(ded) $$('.sd-wrap').forEach(w=>{if(w.querySelector('.ded'))w.classList.add('open')});
+  else $$('.sd-wrap.open').forEach(w=>w.classList.remove('open'));
+  $$('.sd.ded').forEach(b=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')));
+}
+$('#m-all').addEventListener('click',()=>setMode(false));
+$('#m-ded').addEventListener('click',()=>setMode(true));
+
+/* =====================================================
+   PESTAÑA EQUIPO (organigrama)
+   ===================================================== */
+const node=(id,key)=>`<button type="button" class="pn${key?' key':''}" data-person="${id}" aria-label="${P[id].n}, ${P[id].short}">${avatar(id)}<b>${P[id].n}</b><small>${P[id].short}</small></button>`;
+const ph=`<div class="ph">Nueva incorporación</div>`;
+function renderTree(){
+  $('#tree').innerHTML=`<ul><li>
+    <div class="root"><b>EQUIPO RESPONSABLE</b><span>Servicio Fira de Barcelona y CCIB</span></div>
+    <ul>
+      <li>${node('nacho',true)}</li>
+      <li><div class="ah">PROJECT &amp; EVENT<br>MANAGEMENT</div>
+        <ul><li>${node('anna')}
+          <ul>
+            <li>${node('paola')}</li><li>${node('valentina')}</li><li>${node('fernando')}</li>
+            <li>${ph}</li><li>${ph}</li>
+          </ul></li></ul></li>
+      <li><div class="ah">ADMINISTRACIÓN<br>DE VENTAS</div>
+        <ul><li>${node('vanesa')}<ul><li>${node('sandra')}</li></ul></li></ul></li>
+      <li><div class="ah">DISEÑO</div>
+        <ul><li>${node('greter')}<ul><li>${node('queralt')}</li></ul></li></ul></li>
+      <li><div class="ah">FINANZAS Y<br>ADMINISTRACIÓN</div>
+        <ul><li>${node('pilar')}<ul><li>${node('anabel')}</li></ul></li></ul></li>
+    </ul></li></ul>`;
+  const groups=[['cuenta',['nacho']],['pem',['anna','paola','valentina','fernando']],['ventas',['vanesa','sandra']],['diseno',['greter','queralt']],['fin',['pilar','anabel']]];
+  $('#listview').innerHTML=groups.map(([a,ids])=>`<div class="lv-area"><b>${AREAS[a].name}</b>${ids.map(i=>node(i,a==='cuenta')).join('')}</div>`).join('');
+}
+
+function fitTree(){
+  const w=$('.tree-wrap'), t=$('#tree'); if(!w||!t||!w.offsetWidth) return;
+  t.style.zoom=1;
+  const avail=w.clientWidth-28, need=t.scrollWidth;
+  t.style.zoom=need>avail?Math.max(avail/need,.55):1;
+}
+window.addEventListener('resize',fitTree);
+
+/* =====================================================
+   PESTAÑA DUDAS
+   ===================================================== */
+let catSel='all', personFilter=null, openQ=new Set();
+function renderCats(){
+  $('#cats').innerHTML=[['all','Todas'],...Object.entries(CATS)].map(([k,v])=>`<button type="button" class="cat" data-cat="${k}" aria-pressed="${k===catSel}">${v}</button>`).join('');
+}
+function whoRow(id,first){
+  const p=P[id];
+  return `<div class="who${first?' first':''}">${avatar(id)}
+    <div class="wt"><b>${p.n}</b><small>${p.short}</small></div>
+    <div class="acts">
+      ${p.mail?`<a class="ic" href="mailto:${p.mail}" title="Escribir a ${p.n}" aria-label="Escribir a ${p.n}">${IC.mail}</a>`:''}
+      ${(p.mob||p.tel)?`<a class="ic" href="${telHref(p.mob||p.tel)}" title="Llamar: ${p.mob||p.tel}" aria-label="Llamar a ${p.n}">${IC.phone}</a>`:''}
+      <button class="ic" type="button" data-person="${id}" title="Ver ficha completa" aria-label="Ver ficha de ${p.n}"><b style="font-size:15px">i</b></button>
+    </div></div>`;
+}
+function renderQ(){
+  const text=norm($('#q').value.trim()), words=text.split(/\s+/).filter(Boolean);
+  const list=Q.map((x,i)=>({...x,i})).filter(x=>{
+    if(catSel!=='all'&&x.c!==catSel) return false;
+    if(personFilter&&!(x.who.includes(personFilter)||(x.also||[]).includes(personFilter))) return false;
+    if(!words.length) return true;
+    const hay=norm([x.q,x.h,x.k,CATS[x.c],...x.who.map(w=>P[w].n+' '+P[w].short)].join(' '));
+    return words.every(w=>hay.includes(w));
+  });
+  $('#pf').classList.toggle('on',!!personFilter);
+  if(personFilter) $('#pf-t').textContent='Dudas de '+P[personFilter].n;
+  $('#count').textContent=list.length+(list.length===1?' duda':' dudas');
+  $('#dgrid').innerHTML=list.length?list.map(x=>{
+    const open=openQ.has(x.i), colr=AREAS[P[x.who[0]].area].color;
+    const multi=x.who.length>1&&x.whoLabel;
+    return `<article class="dq${open?' open':''}" style="border-left-color:${colr}">
+      <button type="button" data-q="${x.i}" aria-expanded="${open}"><span class="qt">${x.q}<small>${x.h}</small></span>${IC.chev}</button>
+      <div class="ans">
+        <h5>${multi?x.whoLabel:(x.who.length>1?'Habla con':'Habla con')}</h5>
+        ${x.who.map((id,j)=>whoRow(id,j===0&&!multi)).join('')}
+        ${x.canal?`<div class="cr" style="margin-top:4px">${IC.mail}<div class="t"><small>Buzón de acreditaciones</small><a href="mailto:${P.anabel.canal.mail}">${P.anabel.canal.mail}</a></div><button class="cp" type="button" data-copy="${P.anabel.canal.mail}">Copiar</button></div>`:''}
+        ${x.note?`<div class="esc">${x.note}</div>`:''}
+        ${x.also?`<div class="also">${x.alsoT||'También pueden ayudarte'}:</div><div class="mini">${x.also.map(id=>`<button type="button" class="chip" data-person="${id}">${avatar(id)}${P[id].n}</button>`).join('')}</div>`:''}
+        ${x.esc?`<div class="esc">${x.esc.t} <button type="button" class="chip" style="margin-left:6px" data-person="${x.esc.p}">${avatar(x.esc.p)}${P[x.esc.p].n}</button></div>`:''}
+      </div></article>`}).join('')
+    :`<div class="empty"><b>No encontramos esa duda.</b><br>Prueba con otra palabra o escribe a Nacho Pinilla, que tiene la visión global de la cuenta.</div>`;
+}
+$('#q').addEventListener('input',renderQ);
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;catSel=b.dataset.cat;renderCats();renderQ()});
+$('#dgrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]'); if(!b) return;
+  const i=+b.dataset.q; openQ.has(i)?openQ.delete(i):openQ.add(i); renderQ();
+  const el=$(`[data-q="${i}"]`); if(el) el.focus({preventScroll:true});
+});
+$('#pf-x').addEventListener('click',()=>{personFilter=null;renderQ()});
+
+
+/* =====================================================
+   PESTAÑA EVENTOS Y ASIGNACIÓN
+   ===================================================== */
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MESC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+let evVen='all', evPer='all';
+const dt = s => { const [y,m,d]=s.split('-').map(Number); return {y,m:m-1,d} };
+function evFecha(e){
+  if(e.d==='mes') return 'Fecha por confirmar';
+  const A=dt(e.a), B=e.b?dt(e.b):A;
+  if(e.a===e.b||!e.b) return `${A.d} ${MESC[A.m]} ${A.y}`;
+  if(A.m===B.m) return `${A.d}–${B.d} ${MESC[A.m]} ${A.y}`;
+  return `${A.d} ${MESC[A.m]} – ${B.d} ${MESC[B.m]} ${A.y}`;
+}
+const miniChip = id => `<button type="button" class="chip" data-person="${id}">${avatar(id)}${P[id].n}</button>`;
+function renderEv(){
+  const q=norm($('#evq').value.trim()), words=q.split(/\s+/).filter(Boolean);
+  const evOrder = [...EV].sort((x,y)=>x.a.localeCompare(y.a)||x.n.localeCompare(y.n));
+  const inVen = evOrder.filter(e=>evVen==='all'||e.v===evVen);
+  const list = inVen.filter(e=>{
+    if(evPer!=='all' && !(e.p===evPer||(e.s||[]).includes(evPer))) return false;
+    if(!words.length) return true;
+    const hay=norm([e.n,VEN[e.v],P[e.p].n,...(e.s||[]).map(i=>P[i].n)].join(' '));
+    return words.every(w=>hay.includes(w));
+  });
+
+  // resumen
+  const nAs = inVen.length;
+  $('#ev-stats').innerHTML=`
+    <div class="ev-stat" style="border-left-color:var(--green)"><b>${nAs}</b><span>eventos con responsable asignado${evVen==='all'?'':' en '+VEN[evVen]}</span></div>`;
+
+  // filtro por persona
+  const cnt = id => inVen.filter(e=>e.p===id||(e.s||[]).includes(id)).length;
+  $('#ev-people').innerHTML = `<span class="lbl">Persona:</span>
+    <button type="button" class="pchip plain" data-per="all" aria-pressed="${evPer==='all'}">Todas</button>`
+    + ['paola','valentina','anna','fernando'].filter(id=>EV.some(e=>e.p===id||(e.s||[]).includes(id))).map(id=>`<button type="button" class="pchip" data-per="${id}" aria-pressed="${evPer===id}">${avatar(id)}${P[id].n.split(' ')[0]} <small>${cnt(id)}</small></button>`).join('');
+
+  $('#ev-count').textContent = list.length+(list.length===1?' evento':' eventos');
+
+  // lista por meses
+  let html='', cur='';
+  list.forEach(e=>{
+    const A=dt(e.a), key=A.y+'-'+A.m;
+    if(key!==cur){
+      cur=key;
+      const n=list.filter(x=>{const a=dt(x.a);return a.y+'-'+a.m===key}).length;
+      html+=`<div class="ev-month">${MES[A.m]} ${A.y} <span>${n} ${n===1?'evento':'eventos'}</span></div><div class="evgrid">`;
+    }
+    const cls=e.v==='MJ'?'mj':'gv';
+    html+=`<article class="ev ${cls}">
+      <div class="ev-h"><div><div class="ev-n">${e.n}</div>
+        <div class="ev-d">${evFecha(e)}${e.d==='prov'?'<em>fechas provisionales</em>':''}</div></div>
+        <span class="ven ${cls}">${VEN[e.v]}</span></div>
+      <div class="ev-as">
+        <span class="r">Principal</span>${miniChip(e.p)}
+        ${(e.s&&e.s.length)?`<span class="sec"><span class="r">Apoyo</span>${e.s.map(miniChip).join(' ')}</span>`:''}
+      </div></article>`;
+    const next=list[list.indexOf(e)+1], nk=next?(dt(next.a).y+'-'+dt(next.a).m):null;
+    if(nk!==key) html+='</div>';
+  });
+  $('#ev-list').innerHTML = html || `<div class="empty"><b>No hay eventos con ese filtro.</b><br>Prueba con otro recinto o persona.</div>`;
+  $('#ev-note').textContent = `Asignaciones a fecha ${EV_FECHA}. Se irán incorporando el resto de eventos de Fira Gran Via y Fira Montjuïc a medida que se asigne su responsable.`;
+}
+function loadEv(){
+  if(!/^https?:/.test(location.protocol)) return;
+  fetch(EV_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+    if(!j||!Array.isArray(j.eventos)) return;
+    const ok=j.eventos.filter(e=>e&&e.n&&e.a&&VEN[e.v]&&P[e.p]);
+    EV.length=0; ok.forEach(e=>EV.push({...e,s:(e.s||[]).filter(i=>P[i])}));
+    if(j.actualizado){const [y,m,d]=j.actualizado.slice(0,10).split('-');EV_FECHA=`${d}/${m}/${y}`}
+    if(evPer!=='all'&&!EV.some(e=>e.p===evPer||(e.s||[]).includes(evPer))) evPer='all';
+    renderEv();
+  }).catch(()=>{});
+}
+$('#evq').addEventListener('input',renderEv);
+$$('[data-ven]').forEach(b=>b.addEventListener('click',()=>{
+  evVen=b.dataset.ven; $$('[data-ven]').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderEv();
+}));
+$('#ev-people').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(!b)return;evPer=b.dataset.per;renderEv()});
+
+/* =====================================================
+   ARRANQUE
+   ===================================================== */
+renderCols(); renderTree(); renderCats(); renderQ(); renderEv(); loadEv();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitTree);
+showTab((location.hash||'#premium').slice(1));
+</script>
+</body>
+</html>
